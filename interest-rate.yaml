@@ -1,0 +1,507 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Interest Rate Calculation API
+  description: P1C Studio Experience API for Interest Rate Calculation Calculation
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-17
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Interest Rate Calculation endpoints
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Interest Rate Calculation 
+    description: Interest Rate Calculation API
+
+paths:
+  /{tenantUuid}/rates/{uniqueUuid}:
+    get:
+      tags:
+        - Interest Rate Calculation
+      operationId: getInterestRateEntry
+      summary: Get interest rate calculation details
+      description: Display a single interest rate calculation record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterestRateGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/rates/list:
+    get:
+      tags:
+        - Interest Rate Calculation
+      operationId: listInterestRates
+      summary: List interest rate calculation
+      description: List all interest rates calculation for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterestRateList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/rates/group/{groupCode}:
+    get:
+      tags:
+        - Interest Rate Calculation
+      operationId: getInterestRateGroup
+      summary: Get Interest Rate Calculation group details
+      description: Display an interest rate calculation record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: path
+          required: true
+          description: "Group Code (rate) of the record to be looked up. Used in path"
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InterestRateGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    InterestRateGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/InterestRateDetails'
+        metadata:
+          $ref: '#/components/schemas/InterestRateMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    InterestRateGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Products'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationTestingOrder'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Interest Rate Calculation (Group)
+        groupName:
+          type: string
+          description: Name
+          example: Standard
+        groupDescription:
+          type: string
+          description: Description
+          example: Standard Interest Rate Calculation
+    InterestRateDetails:
+      description: Interest Rate Calculation details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        businessRule:
+          $ref: '#/components/schemas/BusinessRule'
+        financeCharges:
+          $ref: '#/components/schemas/FinanceCharges'
+        variableRates:
+          $ref: '#/components/schemas/VariableRates'
+        annualPercentageRate:
+          $ref: '#/components/schemas/AnnualPercentageRate'
+        methods:
+          $ref: '#/components/schemas/Methods'
+        tieredRates:
+          $ref: '#/components/schemas/TieredRates'
+        interestOptions:
+          $ref: '#/components/schemas/InterestOptions'
+    GeneralEntry:
+      description: General (Entry)
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Interest Rate Calculation (Entry)
+        groupCode:
+          type: string
+          description: record code - rate
+          example: STD
+        groupName:
+          type: string
+          description: Name
+          maxLength: 30
+          example: Standard
+        description: 
+          type: string
+          description: Name
+          maxLength: 30
+          example: Disqualification Terms
+        entryDescription:
+          type: string
+          description: Description
+          maxLength: 90
+          example: Rates for blocked accounts and accounts that otherwise are disqualified
+    Products:
+      type: object
+      description: "This configuration is used in the following products."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        name:
+          description: Products
+          type: string
+          example: My Bank Visa Classic
+    ConfigurationTestingOrder:   
+      description: Configuration Testing Order
+      type: object
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        description:
+          type: string
+          description: Overlimit Fee
+          maxLength: 30
+        testSeq:
+          type: string
+          description: Testing Order
+          example: 10
+        qualSet:
+          type: string
+          description: Business Rule
+        metadata:
+          $ref: '#/components/schemas/InterestRateGroupMetadata'
+    InterestRateGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: Business Rule, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+    BusinessRule:
+      type: object
+      description: Business Rule
+      properties:
+        qualSet:
+          type: string
+          description: Business Rule
+          example: NMFEE
+    FinanceCharges:
+      description: Finance Charges
+      type: object
+      properties:
+        minFinChg:
+          type: number 
+          format: float
+          description: Minimum Finance Charge
+          minimum: 0
+          maximum: 999.99
+        formula:
+          type: string
+          description: Rate from Default Billing
+        rate1:
+          type: string
+          description: Rate
+    VariableRates:
+      description: Variable Rates details
+      type: object
+      properties:
+        variable:
+          type: string
+          description: Variable Interest Rate
+    AnnualPercentageRate:
+      description: Annual Percentage Rate
+      type: object
+      properties:
+        minApr:
+          type: string
+          description: Minimum APR
+        maxApr:
+          type: string
+          description: Maximum APR
+    Methods:
+      description: Methods
+      type: object
+      properties:
+        interestRounding:
+          type: string
+          description: Interest Rounding Method
+        financeRateMethod:
+          type: string
+          description: Finance Charge Rate Method
+    TieredRates:
+      description: Tiered Rates
+      type: object
+      properties:
+        tiered: 
+          type: string
+          description: Tiered Rate Processing
+        rate1:
+          type: number 
+          format: float
+          description: Rate 1
+          minimum: 0
+          maximum: 9999.99
+        rate2:
+          type: number 
+          format: float
+          description: Rate 2
+          minimum: 0
+          maximum: 9999.99
+        rate3:
+          type: number 
+          format: float
+          description: Rate 3
+          minimum: 0
+          maximum: 9999.99
+        rate4:
+          type: number 
+          format: float
+          description: Rate 4
+          minimum: 0
+          maximum: 9999.99
+        upperLim1:
+          type: number 
+          format: float
+          description: Upper Limit 1
+          minimum: 0
+          maximum: 99999999999.99
+        upperLim2:
+          type: number 
+          format: float
+          description: Upper Limit 2
+          minimum: 0
+          maximum: 99999999999.99
+        upperLim3:
+          type: number 
+          format: float 
+          description: Upper Limit 3
+          minimum: 0
+          maximum: 99999999999.99
+        upperLim4:
+          type: number 
+          format: float
+          description: Upper Limit 4
+          minimum: 0
+          maximum: 99999999999.99
+    InterestOptions:
+      description: Interest Options
+      type: object
+      properties:
+        reasonCode:
+          type: string
+          description: Reason code for generated interest transaction
+        waiveFlag:
+          type: string
+          description: Waive Daily Interest Amount
+          enum: ["N", "Y"]
+    InterestRateList:
+      description: Returns the Interest rate list
+      type: array
+      items: 
+        $ref: '#/components/schemas/InterestRateListDetails'
+    InterestRateListDetails:
+      type: object
+      description: Interest rate details
+      properties:
+        groupCode:
+          type: string
+          description: record code - rate
+          example: STD
+        groupName:
+          type: string
+          description: The business name to display
+          example: Standard
+        groupDescription:
+          type: string
+          description: Description to display
+          example: Standard Rate
+    ConfigTestingOrderGroupList:
+      description: Returns the Config Testing Order Group list
+      type: array
+      items: 
+        $ref: '#/components/schemas/ConfigurationTestingOrder'
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+    InterestRateMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        variable:
+          allOf:
+            - description: Description value from BC37 Variable Rates
+            - $ref: '#/components/schemas/FieldMetadata'
+        reasonCode:
+          allOf:
+            - description: Description value from BC48 Transaction Code
+            - $ref: '#/components/schemas/FieldMetadata'

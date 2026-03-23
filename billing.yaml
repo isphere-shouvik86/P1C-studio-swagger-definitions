@@ -1,0 +1,801 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Billing API
+  description: P1C Studio Expierience API for Billing
+  version: 0.0.5
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-20
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Billing endpoints
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Billing Codes
+    description: Billing API
+
+paths:
+  /{tenantUuid}/billing-codes/{uniqueUuid}:
+    get:
+      tags:
+        - Billing Codes
+      operationId: getBillingCodeDetails
+      summary: Get billing details
+      description: Display a single billing record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillingCodeGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+  /{tenantUuid}/billing-codes/list:
+    get:
+      tags:
+        - Billing Codes
+      operationId: listBillingCodes
+      summary: List billing codes
+      description: List all billing codes for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetBillingCodeDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    BillingCodeGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/BillingCodeDetails'
+        metadata:
+          $ref: '#/components/schemas/BillingCodeMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    BillingCodeDetails:
+      description: Billing details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/General'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Products'
+        interest:
+          $ref: '#/components/schemas/Interest'
+        gracePeriod:
+          $ref: '#/components/schemas/GracePeriod'
+        minFinanceCharge:
+          $ref: '#/components/schemas/MinFinanceCharge'
+        membershipFee:
+          $ref: '#/components/schemas/MembershipFee'
+        lateFee:
+          $ref: '#/components/schemas/LateFee'
+        overlimitFee:
+          $ref: '#/components/schemas/OverlimitFee'
+        transactionFee:
+          $ref: '#/components/schemas/TransactionFee'
+        miscFee:
+          $ref: '#/components/schemas/MiscFee'
+        minPayment:
+          $ref: '#/components/schemas/MinPayment'
+        transaction:
+          $ref: '#/components/schemas/Transaction'
+        feeSettings:
+          $ref: '#/components/schemas/FeeSettings'
+        disputes:
+          $ref: '#/components/schemas/Disputes'
+        applicationOfCredit:
+          $ref: '#/components/schemas/ApplicationOfCredit'
+        termsAndCond:
+          $ref: '#/components/schemas/TermsAndCond'
+        minPaymentAddOn1:
+          $ref: '#/components/schemas/MinPaymentAddOn1'
+        minPaymentAddOn2:
+          $ref: '#/components/schemas/MinPaymentAddOn2'
+        loyalty:
+          $ref: '#/components/schemas/Loyalty'
+        loans:
+          $ref: '#/components/schemas/Loans'
+        creditInterest:
+          $ref: '#/components/schemas/CreditInterest'
+        misc:
+          $ref: '#/components/schemas/Miscellaneous'
+    GetBillingCodeDetails:
+      description: Returns the billing codes list
+      type: array
+      items: 
+        $ref: '#/components/schemas/Billing'
+    Billing:
+      type: object
+      description: Billing details
+      properties:
+        subCorpName: 
+          type: string
+          description: subcorp name
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+        configCode: 
+          type: string
+          description: record code - billcode
+        configName: 
+          type: string
+          description: the business name to display
+        configDescription: 
+          type: string
+          description: description to display
+    General:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Default Billing
+        billCode:
+          type: string
+          description: The billing code (Not Shown)
+        description: 
+          type: string
+          description: Name
+          maxLength: 30
+        userDescription:
+          type: string
+          description: Description
+          maxLength: 90
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+        effectiveDt:
+          type: string
+          format: date
+          description: Effective Date
+    Products:
+      type: object
+      description: "This configuration is used in the following products."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        name:
+          description: Products
+          type: string
+          example: My Bank Visa Classic
+    Interest:
+      description: Interest
+      type: object
+      properties:
+        discDbIntRt:
+          type: number 
+          format: float
+          description: Future Purchase Rate
+          minimum: 0
+          maximum: 99.99
+        prevDiscDbIntRt:
+          type: number 
+          format: float
+          description: Purchase Interest Rate
+          minimum: 0
+          maximum: 99.99
+        discCashIntRt:
+          type: number 
+          format: float
+          description: Future Cash Rate
+          minimum: 0
+          maximum: 99.99
+        prevDiscCashIntRt:
+          type: number 
+          format: float
+          description: Cash Interest Rate
+          minimum: 0
+          maximum: 99.99
+        discSpecIntRt:
+          type: number 
+          format: float
+          description: Special Interest Rate
+          minimum: 0
+          maximum: 99.99
+        discCrIntRt:
+          type: number 
+          format: float
+          description: Credit Interest Rate
+          minimum: 0
+          maximum: 99.99
+        discPtyIntRt:
+          type: number 
+          format: float
+          description: Penalty Interest Rate
+          minimum: 0
+          maximum: 99.99
+        prevDiscDbIntRtDt:
+          type: string
+          format: date
+          description: Date of Change
+        prevDiscCashRtDt:
+          type: string
+          format: date
+          description: Date of Change
+        prevDiscSpecIntRt:
+          type: number 
+          format: float
+          description: Future Special Rate
+          minimum: 0
+          maximum: 99.99
+        prevDiscSpecRtDt:
+          type: string
+          format: date
+          description: Date of Change
+        prevDiscPtyIntRt:
+          type: number 
+          format: float
+          description: Future Penalty Rate
+          minimum: 0
+          maximum: 99.99
+        prevDiscPtyIntRtDt:
+          type: string
+          format: date
+          description: Date of Change
+        accrualCode:
+          type: string 
+          description: Accrual
+        grandfatherToggle:
+          type: string 
+          description: Enable Grandfathered Balances
+          enum: ["0","1"]
+        grandfatherBalPurch:
+          type: string 
+          description: Purchase Balance Grandfathering
+        grandfatherBalCash:
+          type: string 
+          description: Cash Balance Grandfathering
+        grandfatherBalSpec:
+          type: string 
+          description: Special Balance Grandfathering
+    GracePeriod:
+      description: Grace Period
+      type: object
+      properties:
+        graceDays:
+          type: number
+          minimum: 0
+          maximum: 31
+          default: 5
+          description: Grace Days
+        graceMin:
+          type: number 
+          format: float
+          description: Grace Minimum
+          minimum: 0
+          maximum: 99999.99
+          default: 1
+        graceVariance:
+          type: number 
+          format: float
+          description: Grace Variance
+          minimum: 0
+          maximum: 99999.99
+    MinFinanceCharge:   
+      description: Minimum Finance Charge
+      type: object
+      properties:
+        finChgMinAmt:
+          type: number 
+          format: float
+          description: Minimum Finance Charge
+          minimum: 0
+          maximum: 999.99
+    MembershipFee:
+      description: Membership Fee
+      type: object
+      properties:
+        annualFee:
+          type: string 
+          description: Membership Fee
+        discAcctFee:
+          type: number 
+          format: float
+          description: Future Primary Cardholder
+          minimum: 0
+          maximum: 99999.99
+        prevDiscAcctFee:
+          type: number 
+          format: float
+          description: Primary Cardholder
+          minimum: 0
+          maximum: 99999.99
+        discSuppFee:
+          type: number 
+          format: float
+          description: Future Secondary Cardholder
+          minimum: 0
+          maximum: 99999.99
+        prevDiscSuppFee:
+          type: number 
+          format: float
+          description: Additional Cardholder
+          minimum: 0
+          maximum: 99999.99
+        prevDiscAcctFeeDt:
+          type: string
+          format: date
+          description: Date of Change
+        prevDiscSuppFeeDt:
+          type: string
+          format: date
+          description: Date of Change
+        discConsolAcctFeeOpt:
+          type: string 
+          description: Consolidated Card Membership Fee Option
+        fyfThrshldPct:
+          type: number 
+          format: float
+          description: First Year Membership Fee Threshold Percentage
+          minimum: 0
+          maximum: 99.99
+    LateFee:
+      description: Late Fee
+      type: object
+      properties:
+        discLateFee:
+          type: number 
+          format: float
+          description: Late Fee Amount
+          minimum: 0
+          maximum: 99999.99
+        lateFee:
+          type: string 
+          description: Late Fee
+        prevDiscLateFee:
+          type: number 
+          format: float
+          description: Future Late Fee
+          minimum: 0
+          maximum: 99999.99
+        prevDiscLateFeeDt:
+          type: string
+          format: date
+          description: Date of Change
+    OverlimitFee:
+      description: Overlimit Fee
+      type: object
+      properties:
+        ovrlmtFeeMthd:
+          type: string 
+          description: Overlimit Fee Assessment Method
+        overLimitFee:
+          type: string 
+          description: Overlimit Fee
+    TransactionFee:
+      description: Transaction Fee
+      type: object
+      properties:
+        transactionFee:
+          type: string 
+          description: Transaction Fee
+    MiscFee:
+      description: Miscellaneous Fee
+      type: object
+      properties:
+        miscFee:
+          type: string 
+          description: Miscellaneous Fee
+    MinPayment:
+      description: Minimum Payment
+      type: object
+      properties:
+        minPayCode:
+          type: string 
+          description: Minimum Payment
+        stdMinPayPct:
+          type: number 
+          format: float
+          description: Minimum Payment Percentage
+          minimum: 0
+          maximum: 99.99
+        prevMinPayPct:
+          type: number 
+          format: float
+          description: Minimum Payment Percentage
+          minimum: 0
+          maximum: 99.99
+        prevDiscMinPayDt:
+          type: string
+          format: date
+          description: Minimum Payment Percentage Effective from
+        minimumMinimum:
+          type: number 
+          format: float
+          description: Minimum Minimum Payment Amount
+          minimum: 0
+          maximum: 99999.99
+        minpayAocSeqOption:
+          type: string 
+          description: Minimum Payment Application
+        acctLvlMinPayRndOpt:
+          type: string 
+          description: Account-level Minimum Payment Rounding
+    Transaction:
+      description: Transaction
+      type: object
+      properties:
+        ageMin:
+          type: number 
+          format: float
+          description: Aging Minimum
+          minimum: 0
+          maximum: 9999.99
+        reageMin:
+          type: number 
+          format: float
+          description: Re-Aging Minimum
+          minimum: 0
+          maximum: 9999.99
+        transRoutingCode:
+          type: string 
+          description: Transaction Routing
+        defaultPlanId:
+          type: string 
+          description: Default Plan
+        dfltCashPlId:
+          type: string 
+          description: Default Cash Plan
+        defPrchXfrPlanId:
+          type: string 
+          description: Default Plan for Purchase Balance Transfers
+        defCashXfrPlanId: 
+          type: string 
+          description: Default Plan for Cash Balance Transfers
+        miscPlanId:
+          type: string
+          description: Miscellaneous Plan - Links to BC19 Plan Config
+        miscPlanType:
+          type: string
+          description: Miscellaneous Plan Type
+        miscIntRate:
+          type: number 
+          format: float
+          description: Miscellaneous Plan Interest Rate
+          minimum: 0
+          maximum: 99.99
+    FeeSettings:
+      description: Fee Settings
+      type: object
+      properties:
+        stopAgingFeeBal:
+          type: number 
+          format: float
+          description: Stop Aging Fee Balance
+          minimum: 0
+          maximum: 9999.99
+        maxTotFeePct:
+          type: number 
+          format: float
+          description: Max. Total Fee Percentage
+          minimum: 0
+          maximum: 999.99
+    Disputes:
+      description: Disputes
+      type: object
+      properties:
+        dispute:
+          type: string 
+          description: Finance Charge Assessment for Disputes
+    ApplicationOfCredit:
+      description: Application of Credit
+      type: object
+      properties:
+        aocSequenceOption:
+          type: string 
+          description: Application of Credit Sequence Option
+    TermsAndCond:
+      description: Terms and Conditions
+      type: object
+      properties:
+        defaultTermsId:
+          type: string 
+          description: Terms and Conditions
+    MinPaymentAddOn1:
+      description: Minimum Payment Add-On 1
+      type: object
+      properties:
+        stmtUnpdFinChg:
+          type: string
+          description: Add unpaid finance charge amount to add-on 1
+          enum: ["N", "Y"]
+        stmtUnpdNacBal:
+          type: string
+          description: Add unpaid non-accruing amount to add-on 1
+          enum: ["N", "Y"]
+        stmtOverlimit:
+          type: string
+          description: Add overlimit amount to add-on 1
+          enum: ["N", "Y"]
+        tempOl1:
+          type: string
+          description: Add temporary overlimit amount to add-on 1
+          enum: ["N", "Y"]
+    MinPaymentAddOn2:
+      description: Minimum Payment Add-On 2
+      type: object
+      properties:
+        tempOl2:
+          type: string
+          description: Add temporary overlimit amount to add-on 2
+          enum: ["N", "Y"]
+        stmtPastDueOr:
+          type: string
+          description: Past Due Amount Option
+        stmtCtdLateFee:
+          type: string
+          description: Add Cycle-to-date Late Fee to add-on 2
+          enum: ["N", "Y"]
+    Loyalty:
+      description: Loyalty
+      type: object
+      properties:
+        custLoyAwardRefInd:
+          type: string
+          description: Loyalty Award Reference Indicator
+          maxLength: 1
+    Loans:
+      description: Loans
+      type: object
+      properties:
+        restoreAvailCrOpt:
+          type: string
+          description: Restore available credit when pymts are made to loan plans
+          enum: ["N", "Y"]
+    CreditInterest:
+      description: Credit Interest
+      type: object
+      properties:
+        creditBalPlanId:
+          type: string
+          description: Credit Balance Plan
+        crIntBalOption:
+          type: string
+          description: Credit Interest Balance Option
+          enum: ["B", "M"]
+        crIntPayFreq:
+          type: string
+          description: Credit Interest Frequency
+          enum: ["M", "Q"]
+        crIntPlanId:
+          type: string
+          description: Credit Interest Plan
+        crIntRateCode:
+          type: string
+          description: Credit Interest Rate Code
+    Miscellaneous:
+      description: Miscellaneous
+      type: object
+      properties:
+        tempClOlInd:
+          type: string
+          description: Balance Control Overlimit Report Flag
+          enum: ["N", "Y"]
+        staffInd:
+          type: string
+          description: Staff Indicator
+          enum: ["N", "Y"]
+          default: "N"
+        stExceptInd:
+          type: string
+          description: State Exception Processing
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        groupCode:
+          type: string
+          description: Configuration group code for lookup of data from linked table
+    BillingCodeMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+        accrualCode:
+          allOf:
+            - description: Accrual
+            - $ref: '#/components/schemas/FieldMetadata'
+        annualFee:
+          allOf:
+            - description: Membership Fee
+            - $ref: '#/components/schemas/FieldMetadata'
+        lateFee:
+          allOf:
+            - description: Late Fee
+            - $ref: '#/components/schemas/FieldMetadata'
+        overLimitFee:
+          allOf:
+            - description: Overlimit Fee
+            - $ref: '#/components/schemas/FieldMetadata'
+        transactionFee:
+          allOf:
+            - description: Transaction Fee
+            - $ref: '#/components/schemas/FieldMetadata'
+        miscFee:
+          allOf:
+            - description: Miscellaneous Fee
+            - $ref: '#/components/schemas/FieldMetadata'
+        minPayCode:
+          allOf:
+            - description: Minimum Payment
+            - $ref: '#/components/schemas/FieldMetadata'
+        transRoutingCode:
+          allOf:
+            - description: Transaction Routing
+            - $ref: '#/components/schemas/FieldMetadata'
+        defaultPlanId:
+          allOf:
+            - description: Default Plan
+            - $ref: '#/components/schemas/FieldMetadata'
+        dfltCashPlId:
+          allOf:
+            - description: Default Cash Plan
+            - $ref: '#/components/schemas/FieldMetadata'
+        defPrchXfrPlanId:
+          allOf:
+            - description: Default Plan for Purchase Balance Transfers
+            - $ref: '#/components/schemas/FieldMetadata'
+        defCashXfrPlanId:
+          allOf:
+            - description: Default Plan for Cash Balance Transfers
+            - $ref: '#/components/schemas/FieldMetadata'
+        miscPlanId:
+          allOf:
+            - description: Miscellaneous Plan
+            - $ref: '#/components/schemas/FieldMetadata'
+        defaultTermsId:
+          allOf:
+            - description: Terms and Conditions
+            - $ref: '#/components/schemas/FieldMetadata'
+        creditBalPlanId:
+          allOf:
+            - description: Credit Balance Plan
+            - $ref: '#/components/schemas/FieldMetadata'
+        crIntPlanId:
+          allOf:
+            - description: Credit Interest Plan
+            - $ref: '#/components/schemas/FieldMetadata'
+        crIntRateCode:
+          allOf:
+            - description: Credit Interest Rate Code
+            - $ref: '#/components/schemas/FieldMetadata'

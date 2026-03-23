@@ -1,0 +1,276 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Delinquency Block API
+  description: P1C Studio Expierience API for Delinquency Block
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-10-14
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Delinquency Block endpoints
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Delinquency Block 
+    description: Delinquency Block API
+
+paths:
+  /{tenantUuid}/delinquency-block/{uniqueUuid}:
+    get:
+      tags:
+        - Delinquency Block
+      operationId: getDelinquencyBlockDetails
+      summary: Get Delinquency Block entry details
+      description: Display a single delinquency block record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"   
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DelinquencyBlockGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/delinquency-block/list:
+    get:
+      tags:
+        - Delinquency Block
+      operationId: listDelinquencyBlockConfigs
+      summary: List Delinquency Block
+      description: List all Delinquency Block configs for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DelinquencyBlockList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    DelinquencyBlockGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/DelinquencyBlockDetails'
+    DelinquencyBlockList:
+      description: Returns the Delinquency Block list
+      type: array
+      items: 
+        $ref: '#/components/schemas/DelinquencyBlockListDetails'
+    DelinquencyBlockListDetails:
+      description: Delinquency Block list details
+      type: object
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+        configName: 
+          type: string
+          description: the config name to display
+        configDescription: 
+          type: string
+          description: description to display  
+    DelinquencyBlockDetails:
+      description: Delinquency Block details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        delinquencyCriteria:
+          $ref: '#/components/schemas/DelinquencyCriteria'
+    GeneralEntry:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Delinquency Block
+        delblkId: 
+          type: string
+          description: Block Code
+          maxLength: 3
+          example: D30
+        description:
+          type: string
+          description: Description
+    DelinquencyCriteria:
+      description: Delinquency Criteria
+      type: object
+      properties:
+        monthWithBal:
+          type: integer
+          description: Number of Months with Balance
+          minimum: 1
+          maximum: 12
+        nonVip:
+          $ref: '#/components/schemas/NonVip'
+        vip:
+          $ref: '#/components/schemas/Vip'
+    NonVip:
+      description: Non-VIP Configuration
+      type: object
+      properties:
+        blockDaysNon:
+          type: integer
+          description: Block Days
+          minimum: 0
+          maximum: 999
+        ovl1Non:
+          type: number 
+          format: float
+          description: Overlimit % of < No.of Months w. Balance
+          minimum: 0
+          maximum: 100
+        ovl2Non:
+          type: number 
+          format: float
+          description: Overlimit % of > No.of Months w. Balance
+          minimum: 0
+          maximum: 100
+    Vip:
+      description: VIP Configuration
+      type: object
+      properties:
+        blockDaysVip:
+          type: integer
+          description: Block Days
+          minimum: 0
+          maximum: 999
+        ovl1Vip:
+          type: number 
+          format: float
+          description: Overlimit % of < No.of Months w. Balance
+          minimum: 0
+          maximum: 100
+        ovl2Vip:
+          type: number 
+          format: float
+          description: Overlimit % of > No.of Months w. Balance
+          minimum: 0
+          maximum: 100

@@ -1,0 +1,308 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Auth Processing Config API
+  description: P1C Studio Experience API for Auth Processing Config
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2026-02-09
+      affected-items:
+        - info:
+          changes:
+            - Creation of Auth Processing Config Configuration API
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Auth Processing Config
+    description: Auth Processing Config API
+paths:
+  /{tenantUuid}/auth-processing-config/list:
+    get:
+      tags:
+        - Auth Processing Config
+      operationId: listAuthProcessingCodes
+      summary: List Auth Processing Codes
+      description: List all Auth Processing Codes for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/AuthProcessingCodeList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/auth-processing-config/authCode/{authCode}:
+    get:
+      tags:
+        - Auth Processing Config
+      operationId: listAuthProcessingConfigByCode
+      summary: List Auth Processing Configs by code
+      description: List all Auth Processing Configs by auth code for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: authCode
+          in: path
+          required: true
+          description: "The Auth Code to be looked up. Used in path"
+          schema:
+            type: string
+        - name: search
+          in: query
+          required: false
+          description: "optional search string"
+          schema:
+            type: string
+        - name: category
+          in: query
+          required: false
+          description: "optional filter based on category"
+          schema:
+            type: string
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/AuthProcessingConfigs'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    AuthProcessingCodeList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/AuthProcessingCodeListDetails'
+    AuthProcessingCodeListDetails:
+      type: object
+      properties:
+        authCode:
+          type: string
+          description: The Auth Code
+        authCodeName:
+          type: string
+          description: The Auth Code Display Name
+        authCodeDescription:
+          type: string
+          description: The Auth Code Display Description
+    AuthProcessingConfigs:
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Authorisations Configurations
+        authCode:
+          description: The Auth Code
+          type: string
+          example: "000"
+        authConfigParameters:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthConfigParameters'
+        metadata:
+          $ref: '#/components/schemas/AuthConfigMetadata'
+    AuthConfigParameters:
+      description: Auth Configuration Parameters by category
+      type: object
+      properties:
+        category: 
+          type: string
+          description: Auth Configuration Category
+          example: Account & Product Controls
+        collapse:
+          description: Control the collapse or expanded view of the Auth Config Category
+          type: boolean
+          example: true
+        badge:
+          description: Count of records for the Auth Config Category
+          type: integer
+        parameters:
+          type: array
+          items:
+            $ref: '#/components/schemas/Parameters'
+    Parameters:
+      description: Auth Parameters
+      type: object
+      properties:
+        subCategory:
+          type: string
+          description: Auth Configuration Sub Category
+          example: Account Status Rules
+        collapse:
+          description: Control the collapse or expanded view of the Auth Config Sub Category
+          type: boolean
+          example: true
+        badge:
+          description: Count of records for the Auth Config Sub Category
+          type: integer
+        authGroupValues:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthGroupValues'
+    AuthGroupValues:
+      description: Auth Group Values
+      type: object
+      properties:
+        authGroup:
+          type: string
+          description: The Auth Group 
+          example: chargeOff
+        recordGroup:
+          type: string
+          description: The Record Group
+          example: "003"
+        fieldLabel:
+          type: string
+          description: The Field Display Label
+          example: Account Charged off
+        fieldDescription:
+          type: string
+          description: The Field Display Description
+          example: "When an account is charged off. Accounts are considered only if charged off (charge-off indicator equals \"1\")."
+        authValues:
+          type: array
+          items:
+            $ref: '#/components/schemas/AuthValues'
+    AuthValues:
+      description: Auth Values
+      type: object
+      properties:
+        authField:
+          type: string
+          description: The Auth Camel Case Field
+          example: chargedOffCode
+        authValue:
+          type: string
+          description: The Auth Value
+          example: 601
+        inputType:
+          type: string
+          description: The auth field input type (V - Value - numeric, A - Value - alphanumeric, R - Response code - numeric, C - Alt/Decline Code - numeric, D - Dropdown)
+          enum: ["V", "A", "R", "C", "D"]
+          example: C
+        inputLength:
+          description: The length of auth value for validation
+          type: integer
+          example: 3
+    AuthConfigMetadata:
+      type: object
+      description: Field metadata
+      properties:
+        authCode:
+          allOf:
+            - description: The field description value of the Auth Code
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: 
+                fieldDescription: Standard
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string

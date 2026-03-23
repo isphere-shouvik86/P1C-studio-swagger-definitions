@@ -1,0 +1,408 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Reissue Criteria API
+  description: P1C Studio Expierience API for Reissue Criteria
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-06-02
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Reissue Criteria endpoints
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Reissue Criteria 
+    description: Reissue Criteria API
+
+paths:
+  /{tenantUuid}/reissue-criteria/{uniqueUuid}:
+    get:
+      tags:
+        - Reissue Criteria
+      operationId: getReissueCriteriaDetails
+      summary: Get Reissue Criteria entry details
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"   
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReissueCriteriaGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/reissue-criteria/list:
+    get:
+      tags:
+        - Reissue Criteria
+      operationId: listReissueCriteriaConfigs
+      summary: List all reissue criteria configs for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReissueCriteriaList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    ReissueCriteriaGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/ReissueCriteriaDetails'
+        metadata:
+          $ref: '#/components/schemas/ReissueCriteriaMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    ReissueCriteriaList:
+      description: Returns the reissue criteria list
+      type: array
+      items: 
+        $ref: '#/components/schemas/ReissueCriteriaListDetails'
+    ReissueCriteriaListDetails:
+      description: Reissue Criteria list details
+      type: object
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+        configName: 
+          type: string
+          description: the config name to display
+        configDescription: 
+          type: string
+          description: description to display  
+    ReissueCriteriaDetails:
+      description: Reissue Criteria details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        blockCodeCriteria:
+          $ref: '#/components/schemas/BlockCodeCriteria'
+        overlimitCriteria:
+          $ref: '#/components/schemas/OverlimitCriteria'
+        delinquencyStatusCriteria:
+          $ref: '#/components/schemas/DelinquencyStatusCriteria'
+        delinquencyHistoryCriteria:
+          $ref: '#/components/schemas/DelinquencyHistoryCriteria'
+        inactiveCriteria:
+          $ref: '#/components/schemas/InactiveCriteria'
+        businessRule:
+          $ref: '#/components/schemas/BusinessRule'
+    GeneralEntry:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Reissue Criteria
+        description: 
+          type: string
+          description: Reissue Criteria Name
+          maxLength: 30
+        configDescription:
+          type: string
+          description: Description
+          maxLength: 90
+    BlockCodeCriteria:
+      description: Block Code Criteria
+      type: object
+      properties:
+        reviewBlock1:
+          type: string
+          description: Block Codes 1
+        reviewBlock2:
+          type: string
+          description: Block Codes 2
+        reviewBlock3:
+          type: string
+          description: Block Codes 3
+        monthsBilled1:
+          type: integer
+          description: No. of Months with Balance Threshold 1
+          minimum: 0
+          maximum: 99
+        monthsBilled2:
+          type: integer
+          description: No. of Months with Balance Threshold 2
+          minimum: 0
+          maximum: 99
+        monthsBilled3:
+          type: integer
+          description: No. of Months with Balance Threshold 3
+          minimum: 0
+          maximum: 99
+    OverlimitCriteria:
+      description: Overlimit Criteria
+      type: object
+      properties:
+        maxPctOverlim1:
+          type: integer
+          description: Max Percentage Overlimit Threshold 1
+          minimum: 0
+          maximum: 99
+        maxPctOverlim2:
+          type: integer
+          description: Max Percentage Overlimit Threshold 2
+          minimum: 0
+          maximum: 99
+        maxPctOverlim3:
+          type: integer
+          description: Max Percentage Overlimit Threshold 3
+          minimum: 0
+          maximum: 99
+    DelinquencyStatusCriteria:
+      description: Delinquency Status Criteria
+      type: object
+      properties:
+        maxCurDelq1:
+          type: string
+          description: Max Current Delinquency Status Past Due Threshold 1
+        maxCurDelq2:
+          type: string
+          description: Max Current Delinquency Status Past Due Threshold 2
+        maxCurDelq3:
+          type: string
+          description: Max Current Delinquency Status Past Due Threshold 3
+    DelinquencyHistoryCriteria:
+      description: Delinquency History Criteria
+      type: object
+      properties:
+        dlqHistoryMons:
+          type: integer
+          description: Delinquency History for Last XX Months
+          minimum: 1
+          maximum: 24
+        max5dayDelq1:
+          type: integer
+          description: Max Times 5 Days Delinquent Threshold 1
+          minimum: 0
+          maximum: 99
+        max5dayDelq2:
+          type: integer
+          description: Max Times 5 Days Delinquent Threshold 2
+          minimum: 0
+          maximum: 99
+        max5dayDelq3:
+          type: integer
+          description: Max Times 5 Days Delinquent Threshold 3
+          minimum: 0
+          maximum: 99
+        max30dayDelq1:
+          type: integer
+          description: Max Times 30 Days Delinquent Threshold 1
+          minimum: 0
+          maximum: 99
+        max30dayDelq2:
+          type: integer
+          description: Max Times 30 Days Delinquent Threshold 2
+          minimum: 0
+          maximum: 99
+        max30dayDelq3:
+          type: integer
+          description: Max Times 30 Days Delinquent Threshold 3
+          minimum: 0
+          maximum: 99
+        max60dayDelq1:
+          type: integer
+          description: Max Times 60 Days Delinquent Threshold 1
+          minimum: 0
+          maximum: 99
+        max60dayDelq2:
+          type: integer
+          description: Max Times 60 Days Delinquent Threshold 2
+          minimum: 0
+          maximum: 99
+        max60dayDelq3:
+          type: integer
+          description: Max Times 60 Days Delinquent Threshold 3
+          minimum: 0
+          maximum: 99
+        max90dayDelq1:
+          type: integer
+          description: Max Times 90+ Days Delinquent Threshold 1
+          minimum: 0
+          maximum: 99
+        max90dayDelq2:
+          type: integer
+          description: Max Times 90+ Days Delinquent Threshold 2
+          minimum: 0
+          maximum: 99
+        max90dayDelq3:
+          type: integer
+          description: Max Times 90+ Days Delinquent Threshold 3
+          minimum: 0
+          maximum: 99
+        maxDelqStatus1:
+          type: string
+          description: Highest Delinquency Status Ever Threshold 1
+        maxDelqStatus2:
+          type: string
+          description: Highest Delinquency Status Ever Threshold 2
+        maxDelqStatus3:
+          type: string
+          description: Highest Delinquency Status Ever Threshold 3
+    InactiveCriteria:
+      description: Inactive Criteria
+      type: object
+      properties:
+        maxMonthsInact:
+          type: integer
+          description: Max Months Inactive
+          minimum: 1
+          maximum: 99
+        inactWithZerobal:
+          type: string
+          description: Zero Balance Check
+          enum: ["N","Y"]
+          default: "N"
+    BusinessRule:
+      description: Business Rule
+      type: object
+      properties:
+        qualificationSet:
+          type: string
+          description: Business Rule
+          example: NMFEE
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+    ReissueCriteriaMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        qualificationSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'

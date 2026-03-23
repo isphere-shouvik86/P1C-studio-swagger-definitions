@@ -1,0 +1,531 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Transaction Routing API
+  description: P1C Studio Experience API for Transaction Routing
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-06-05
+      affected-items:
+        - info:
+          changes:
+            - Creation of Transaction Routing Configuration API
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Transaction Routing
+    description: Transaction Routing API
+paths:
+  /{tenantUuid}/transaction-routing/{uniqueUuid}:
+    get:
+      tags:
+        - Transaction Routing
+      operationId: getTransactionRoutingEntry
+      summary: Get transaction routing details
+      description: Display a single transaction routing record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionRoutingGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/transaction-routing/list:
+    get:
+      tags:
+        - Transaction Routing
+      operationId: listTransactionRouting
+      summary: List transaction routing
+      description: List all transaction routing for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionRoutingList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/transaction-routing/group/{groupCode}:
+    get:
+      tags:
+        - Transaction Routing
+      operationId: getTransactionRoutingGroup
+      summary: Get transaction routing group details
+      description: Display a transaction routing group record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: path
+          required: true
+          description: "Group Code (transRoutingCode) of the record to be looked up. Used in path"
+          schema:
+            type: string
+            example: "M01"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionRoutingGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    TransactionRoutingGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/TransactionRoutingEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/TransactionRoutingMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    TransactionRoutingList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/TransactionRoutingListDetails'
+    TransactionRoutingListDetails:
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: record code - transRoutingCode
+          example: STD
+        groupName:
+          type: string
+          description: The business name to display
+          example: "BALANCE TRANSFER"
+        groupDescription:
+          type: string
+          description: Description
+          example: Transaction Routing for Balance Transfer
+    TransactionRoutingGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationTestingOrder'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Transaction Routing (Group)
+        groupName:
+          type: string
+          description: Name
+          example: "Standard"
+        groupDescription:
+          type: string
+          description: Description
+          example: Transaction Routing for Balance Transfer
+    ConfigurationTestingOrder:
+      type: object
+      description: "Configuration Testing Order These configurations are included in this group. Drag and drop to change the order in which they are tested against cardholder accounts."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        tranCode:
+          type: string
+          description: Transaction code key for the entry
+          maxLength: 2
+          example: "05"
+        description:
+          type: string
+          description: Transaction Routing (Entry)
+          maxLength: 30
+          example: "BALANCE TRANSFER"
+        testSeq:
+          type: string
+          description: Testing Order
+          example: 10
+        qualSet:
+          type: string
+          description: Business Rule
+          example: BLC51
+        metadata:
+          $ref: '#/components/schemas/TransactionRoutingGroupMetadata'
+    TransactionRoutingGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: BLC00051, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+    TransactionRoutingEntryDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        businessRule:
+          $ref: '#/components/schemas/BusinessRule'
+        reasonCodeRange:
+          $ref: '#/components/schemas/ReasonCodeRange'
+        currentPastDue:
+          $ref: '#/components/schemas/CurrentPastDue'
+        postToPlan:
+          $ref: '#/components/schemas/PostToPlan'
+        merchantCategoryCodesRange:
+          $ref: '#/components/schemas/MerchantCategoryCodesRange'
+        transactionDateRange:
+          $ref: '#/components/schemas/TransactionDateRange'
+        programName:
+          $ref: '#/components/schemas/ProgramName'
+        applicationOfCredits:
+          $ref: '#/components/schemas/ApplicationOfCredits'
+        offerProcessing:
+          $ref: '#/components/schemas/OfferProcessing'
+        delinquencyReinstatement: 
+          $ref: '#/components/schemas/DelinquencyReinstatement'
+        serviceBuilder:
+          $ref: '#/components/schemas/ServiceBuilder'
+        updateUserAmount:
+          $ref: '#/components/schemas/UpdateUserAmount'
+        userDateFlag:
+          $ref: '#/components/schemas/UserDateFlag'
+    GeneralEntry:
+      type: object
+      description: General (Entry)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Transaction Routing (Entry)
+        transRoutingCode:
+          type: string
+          description: Transaction Routing Code
+          example: STD
+        groupName:
+          type: string
+          description: Configuration Group
+          example: "Standard"
+        description:
+          type: string
+          description: Name
+          example: "BALANCE TRANSFER"
+        entryDescription:
+          type: string
+          description: Description
+          example: Transaction Routing for Balance Transfer
+        tranCode:
+          type: string
+          description: Transaction Code
+          maxLength: 2
+          example: 5
+    BusinessRule:
+      type: object
+      description: Business Rule
+      properties:
+        qualSet:
+          type: string
+          description: Business Rule
+          example: BLC51
+    ReasonCodeRange:
+      type: object
+      description: A range of Reason Codes
+      properties:
+        beginReasonCode:
+          type: string
+          description: From reason code
+          maxLength: 2
+          example: 00
+        endReasonCode:
+          type: string
+          description: To reason code
+          maxLength: 2
+          example: 99
+    CurrentPastDue:
+      type: object
+      description: "Current/Past Due Applies to credit transactions(including payments) only."
+      properties:
+        cduePdue: 
+          type: string
+          description: "Credits reduce the Current / Past Due"
+          enum: ["N", "Y"]
+    PostToPlan:
+      type: object
+      description: Assign Pricing Plan to the transaction.
+      properties:
+        postToPlan:
+          type: string
+          description: Post to Plan Pricing Plan
+          example: BT0006
+    MerchantCategoryCodesRange:
+      type: object
+      description: Merchant Category Codes Range
+      properties:
+        beginMcc:
+          type: string
+          maxLength: 4
+          description: From MCC
+          example: 3220
+        endMcc:
+          type: string
+          maxLength: 4
+          description: To MCC
+          example: 4220
+    TransactionDateRange:
+      type: object
+      description: A range of transaction dates
+      properties:
+        beginTranDate:
+          type: string
+          format: date
+          description: From date range
+        endTranDate:
+          type: string
+          format: date
+          description: To date range
+    ProgramName:
+      type: object
+      description: Program name as part of the selection criteria testing
+      properties:
+        userProgram:
+          type: string
+          maxLength: 8
+          description: formula
+          example: test
+    ApplicationOfCredits:
+      type: object
+      description: Application of Credits - AOC configuration
+      properties:
+        specialAocCode:
+          type: string
+          maxLength: 6
+          description: Special Application of Credits (AOC) configuration
+          example: STDSTP
+        aocSeqOptOverride:
+          type: string
+          description: Application of Credits (AOC) Override Sequence
+          example: A
+        aocCodeOverride:
+          type: string
+          maxLength: 6
+          description: Application of Credits (AOC) Override configuration
+          example: STDAOC
+    OfferProcessing:
+      type: object
+      description: Offer Processing
+      properties:
+        OfferProcessing:
+          type: string
+          description: Transaction qualifies for offer processing
+          enum: ["N", "Y"]
+    DelinquencyReinstatement:
+      type: object
+      description: Delinquency Reinstatement Flag
+      properties:
+        delinqReinstateInd:
+          type: string
+          description: Reinstate delinquency indicator
+          enum: ["N", "Y"]
+    ServiceBuilder:
+      type: object
+      description: Service Builder 
+      properties:
+        svcTask:
+          type: string
+          maxLength: 5
+          description: The Service Task Code to be used in the generation of a Service Builder record during batch Post processing.
+          example: ST001
+        svcFile:
+          type: string
+          maxLength: 5
+          description: The Service File ID to be used in the generation of a Service Builder record during batch Post processing.
+          example: SF001
+    UpdateUserAmount:
+      type: object
+      description: Update User Amount
+      properties:
+        updUserAmtFlag:
+          type: string
+          description: The Update User Amount indicator flag is used to determine when User Amount fields are updated.
+          enum: ["1", "2", "N", "Y"]
+    UserDateFlag:
+      type: object
+      description: User Date
+      properties:
+        UserDateFlag:
+          type: string
+          description: Determines which account user date field is to be set to the processing date
+          example: 1
+    TransactionRoutingMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: BLC00051, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        postToPlan:
+          allOf:
+            - description: Description value for Pricing Plan BC19
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: BALANCE TRANSFER, uniqueId: 41c6eb5d-9a7a-b680-2086-293a24ef7cf4}
+        specialAocCode:
+          allOf:
+            - description: Description value for Application of Credit BC35
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: STANDARD PAYMENT TBS, uniqueId: 941da4d0-937b-7dee-dcdd-b40486ef9f3c}
+        aocCodeOverride:
+          allOf:
+            - description: Description value for Application of Credit BC35
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: STANDARD PAYMENT APPLICATION, uniqueId: b1715bbd-503e-aa38-c01f-b3eb3d195505}
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table

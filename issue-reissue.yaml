@@ -1,0 +1,517 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Issue Reissue API
+  description: P1C Studio Experience API for Issue Reissue
+  version: 0.0.4
+  x-version-history:
+    0.0.1:
+      release-date: 2025-06-12
+      affected-items:
+        - info:
+          changes:
+            - Creation of Issue Reissue Configuration API
+    0.0.3:
+      release-date: 2025-12-01
+      affected-items:
+        - info:
+          changes:
+            - Added subcorp support
+    0.0.4:
+      release-date: 2026-01-22
+      affected-items:
+        - info:
+          changes:
+            - Update cntrlMonth to string
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Issue Reissue
+    description: Issue Reissue API
+paths:
+  /{tenantUuid}/issue-reissue/{uniqueUuid}:
+    get:
+      tags:
+        - Issue Reissue
+      operationId: getIssueReissueEntry
+      summary: Get issue reissue details
+      description: Display a single issue reissue record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/IssueReissueGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/issue-reissue/list:
+    get:
+      tags:
+        - Issue Reissue
+      operationId: listIssueReissue
+      summary: List issue reissue
+      description: List all issue reissue for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/IssueReissueList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/issue-reissue/group:
+    get:
+      tags:
+        - Issue Reissue
+      operationId: getIssueReissueGroup
+      summary: Get issue reissue group details
+      description: Display a issue reissue group record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: query
+          required: true
+          description: "Group Code (plasticStock) of the record to be looked up."
+          schema:
+            type: string
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/IssueReissueGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    IssueReissueGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/IssueReissueEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/IssueReissueEntryMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    IssueReissueList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/IssueReissueListDetails'
+    IssueReissueListDetails:
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: The group code for lookup of data
+        groupName: 
+          type: string
+          description: Name
+        groupDescription: 
+          type: string
+          description: Description
+        configOwner: 
+          type: string
+          description: Config Owner
+    IssueReissueEntryDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/General'
+        newIssueExpirationDate:
+          $ref: '#/components/schemas/NewIssueExpirationDate'
+        expirationDateUpdateMethod:
+          $ref: '#/components/schemas/ExpirationDateUpdateMethod'
+        reissueOldExpirationDate:
+          $ref: '#/components/schemas/ReissueOldExpirationDate'
+        reissueProcessingDate:
+          $ref: '#/components/schemas/ReissueProcessingDate'
+        reissueValidFrom:
+          $ref: '#/components/schemas/ReissueValidFrom'
+        cardReissueExpirationDate:
+          $ref: '#/components/schemas/CardReissueExpirationDate'
+        reissueExpirationDateUpdateMethod:
+          $ref: '#/components/schemas/ReissueExpirationDateUpdateMethod'
+        cardLife:
+          $ref: '#/components/schemas/CardLife'
+        cardPlasticStock:
+          $ref: '#/components/schemas/CardPlasticStock'
+        offCycleReissueRecord:
+          $ref: '#/components/schemas/OffCycleReissueRecord'
+        cardReissueMaximum:
+          $ref: '#/components/schemas/CardReissueMaximum'
+    General:
+      type: object
+      description: General
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: "Issue / Reissue"
+        groupName:
+          type: string
+          description: Name
+        cntrlMonth:
+          type: string
+          description: Processing Month
+          enum: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
+          example: 10
+        subCorpId:
+          type: string
+          description: Sub-Corporation
+          example: Sub-Corporation
+    NewIssueExpirationDate:
+      type: object
+      description: Enter a single expiration date or allow the system to assign random expiration dates from up to nine selected dates.
+      properties:
+        newExpRandomToggle:
+          type: string
+          description: Randomise Card Expiration (Client Portal field Only)
+          enum: ["0", "1"]
+          example: "1"
+        newExpDates:
+          type: integer
+          minimum: 1
+          maximum: 9
+          description: Number of expiration dates (Client Portal field Only)
+        newExpCcyymm:
+          type: array
+          description: Expiration Date array up to 9
+          items:
+            type: integer
+          maxItems: 9
+    ExpirationDateUpdateMethod:
+      type: object
+      description: Expiration Date Update Method
+      properties:
+        updateType1:
+          type: string
+          description: Expiration Date Update Method - Automatic Annually "A" or Manual "P"
+          enum: ["A", "P"]
+          example: "A"
+        autoUpdateDate1:
+          type: string
+          format: date
+          description: Last Auto Update Date
+    ReissueOldExpirationDate:
+      type: object
+      description: Reissue Old Expiration Date
+      properties:
+        oldExpDteDt:
+          type: integer
+          description: The card expiry date that will trigger a card reissue.
+    ReissueProcessingDate:
+      type: object
+      description: Reissue Processing Date
+      properties:
+        reissDateDt:
+          type: string
+          format: date
+          description: Reissue Processing Date
+    ReissueValidFrom:
+      type: object
+      description: Reissue Valid From - Determines the data from which the reissued plastic is valid.
+      properties:
+        reissFromDtInd:
+          type: string
+          description: "N - from date is the first day after card expires, 0-9 - number of days from the current processing date."
+          enum: ["N", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
+          example: "3"
+    CardReissueExpirationDate:
+      type: object
+      description: Enter a single expiration date or allow the system to assign random expiration dates from up to nine selected dates.
+      properties:
+        reissNewRandomToggle:
+          type: string
+          description: Randomise Card Expiration (Client Portal field Only)
+          enum: ["0", "1"]
+          example: "1"
+        reissExpDates:
+          type: integer
+          minimum: 1
+          maximum: 9
+          description: Number of expiration dates (Client Portal field Only)
+        reissNewExpCcyymm:
+          type: array
+          description: Expiration Date array up to 9
+          items:
+            type: integer
+          maxItems: 9
+    ReissueExpirationDateUpdateMethod:
+      type: object
+      description: Reissue Expiration Date Update Method
+      properties:
+        updateType2:
+          type: string
+          description: Reissue Expiration Date Update Method - Automatic Annually "A" or Manual "P"
+          enum: ["A", "P"]
+          example: "A"
+        autoUpdateDate2:
+          type: string
+          format: date
+          description: Last Auto Update Date
+    CardLife:
+      type: object
+      description: Card Life
+      properties:
+        cardLife:
+          type: integer
+          minimum: 0
+          maximum: 99
+          description: Card Life
+    CardPlasticStock:
+      type: object
+      description: Card Life
+      properties:
+        plasticStockCard1:
+          type: string
+          description: The plastic stock for Card Type 1
+          enum: ["A", "J", "P", "U", "V"]
+          example: A
+        plasticStockCard2:
+          type: string
+          description: The plastic stock for Card Type 2
+          enum: ["M"]
+          example: M
+    OffCycleReissueRecord:
+      type: object
+      description: Determines whether the off cycle reissue record is written to the Issue or Reissue embossing file
+      properties:
+        offCycFileInd:
+          type: string
+          description: "R:Reissue File - I:Off Cycle Reissue Cards not reissuedd enied - B:Off Cycle Reissue Cards reinstated"
+          enum: ["R", "I", "B"]
+          example: "R"
+    CardReissueMaximum:
+      type: object
+      description: The number of accounts to reissue for this posting run.
+      properties:
+        reissueMaxOpt:
+          type: string
+          enum: ["0", "1"]
+          description: Maximum Option
+          default: "1"
+        reissueMax:
+          type: integer
+          maximum: 999
+          description: Maximum number of accounts to reissue for this posting run.
+    IssueReissueGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        processingMonths:
+          type: array
+          items:
+            $ref: '#/components/schemas/ProcessingMonths'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Issue / Reissue (Group)
+        groupName:
+          type: string
+          description: Name
+          example: Issue / Reissue Group Name
+        groupDescription:
+          type: string
+          description: Description
+          example: Issue / Reissue Description
+        subCorpId:
+          type: string
+          description: Sub Corporation
+          example: Sub Corporation
+        plasticStock:
+          type: string
+          maxLength: 6
+          description: Plastic Stock
+          example: Plastic Stock
+        metadata:
+          description: Field metadata
+          type: object
+          properties:
+            subCorpId:
+              allOf:
+                - description: The tenant name of the Sub Corp Id
+                - $ref: '#/components/schemas/FieldMetadata'
+    ProcessingMonths:
+      type: object
+      description: Processing Months
+      properties:
+        cntrlMonth:
+          type: string
+          description: Processing Month
+          enum: ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11", "12"]
+          example: 10
+        oldExpDteDt:
+          type: integer
+          description: Reissue Old Exp Date
+        reissDateDt:
+          type: string
+          format: date
+          description: Reissue Processing Date
+        metadata:
+          description: Field metadata
+          type: object
+          properties:
+            cntrlMonth:
+              allOf:
+                - description: display as cntrlMonth - Month
+                - $ref: '#/components/schemas/FieldMetadata'
+                - example: 
+                    fieldDescription: 01 - January
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+    IssueReissueEntryMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'

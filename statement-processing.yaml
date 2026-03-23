@@ -1,0 +1,496 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Statement Message Processing API
+  description: P1C Studio Expierience API for Statement Message Processing
+  version: 0.0.4
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-25
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Statement Message Processing endpoints
+    0.0.4:
+      release-date: 2025-12-12
+      affected-items:
+        - info: 
+          changes: 
+            - Add Sub Corp Support
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Statement Message Processing
+    description: Statement Message Processing API
+
+paths:
+  /{tenantUuid}/statement-msg-processing/{uniqueUuid}:
+    get:
+      tags:
+        - Statement Message Processing
+      operationId: getStatementMsgProcessingDetails
+      summary: Get Statement Message Processing details
+      description: Display a single statement message processing record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"  
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementMsgProcessingGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+  /{tenantUuid}/statement-msg-processing/list:
+    get:
+      tags:
+        - Statement Message Processing
+      operationId: listStatementMsgProcessing
+      summary: List Statement Message Processing
+      description: List all Statement Message Processing for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/StatementMsgProcessingList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/statement-msg-processing/group:
+    get:
+      tags:
+        - Statement Message Processing
+      operationId: getStatementMsgProcessingGroupDetails
+      summary: Get Statement Message Processing Group details
+      description: Display a statement message processing group record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: query
+          required: true
+          description: "Group Code (stmtProcessCd) of the record to be looked up."
+          schema:
+            type: string
+            example: "STD"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementMsgProcessingGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    StatementMsgProcessingGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/StatementMsgProcessingEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/StatementMsgProcessingMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    StatementMsgProcessingList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/StatementMsgProcessingListDetails'
+    StatementMsgProcessingListDetails:
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: record code - stmtProcessCd
+          example: STD
+        groupName:
+          type: string
+          description: The business name to display
+          example: Standard
+        groupDescription:
+          type: string
+          description: Description to display
+          example: Statement Message Processing 001
+    StatementMsgProcessingGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Products'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationTestingOrder'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Statement Message Processing (Group)
+        groupName:
+          type: string
+          description: the business name to display
+          example: Standard
+        groupDescription:
+          type: string
+          description: Description to displauy
+          example: Statement Message Processing 001
+    Products:
+      type: object
+      description: "Products This configuration is used in the following products."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        name:
+          description: Products
+          type: string
+          example: My Bank Visa Classic
+    ConfigurationTestingOrder:   
+      description: Configuration Testing Order
+      type: object
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        description:
+          type: string
+          description: Statement Message Processing (Entry)
+          maxLength: 30
+          example: Auto Payment Debit Reminder
+        testSeq:
+          type: string
+          description: Testing Order
+          example: 10
+        qualSet:
+          type: string
+          description: Business Rule
+          example: ST001
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+        metadata:
+          $ref: '#/components/schemas/StatementMsgProcessingGroupMetadata'
+    StatementMsgProcessingGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: Business Rule, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+    StatementMsgProcessingEntryDetails:
+      description: Statement Message Processing details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        businessRule:
+          $ref: '#/components/schemas/BusinessRule'
+        effectiveDates:
+          $ref: '#/components/schemas/EffectiveDates'
+        messageContent:
+          $ref: '#/components/schemas/MessageContent'
+        pricingPlan:
+          $ref: '#/components/schemas/PricingPlan'
+        printing:
+          $ref: '#/components/schemas/Printing'
+        statementGroup:
+          $ref: '#/components/schemas/StatementGroup'
+        insertStations:
+          $ref: '#/components/schemas/InsertStations'
+    GeneralEntry:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Statement Message Processing (Entry)
+        groupCode:
+          type: string
+          description: record code - stmtProcessCd
+          example: STD
+        groupName:
+          type: string
+          description: Name
+          example: Standard
+        entryName:
+          type: string
+          description: Description
+          maxLength: 30
+          example: Auto Payment Debit Reminder
+        entryDescription:
+          type: string
+          description: Description
+          maxLength: 90
+          example: Automatic debit Reminder for minimum payment
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+    BusinessRule:   
+      description: Business Rule
+      type: object
+      properties:
+        qualSet:
+          type: string
+          description: Business Rule
+          example: ST001
+        continueTest:
+          type: string
+          description: Continue test if account meets criteria
+          enum : ["N","Y"]
+    EffectiveDates:
+      description: Effective Dates
+      type: object
+      properties:
+        effDTFromDt:
+          type: string
+          format: date
+          description: Effective from
+        effDtToDt:
+          type: string
+          format: date
+          description: Effective to
+    MessageContent:
+      description: Message Content
+      type: object
+      properties:
+        stmtMsgCd:
+          type: array
+          description: Statement Message
+          items:
+            type: string
+        dupMsgAllowed:
+          type: string
+          description: Allow duplicate messages
+          enum : ["N","Y"]
+    PricingPlan:
+      description: Pricing Plan
+      type: object
+      properties:
+        planId:
+          type: string
+          description: Pricing Plan
+          example: AP001
+    Printing:
+      description: Printing
+      type: object
+      properties:
+        zeroBalPrintOptions:
+          type: string
+          description: Print statements for zero and low balance accounts
+          enum : ["N","Y"]
+          default: "N"
+        printAmoritization:
+          type: string
+          description: Amortization Print Option
+          enum : ["N","Y"]
+          default: "N"
+    StatementGroup:
+      description: Statement Group
+      type: object
+      properties:
+        stmtGrp:
+          type: string
+          description: Assigned Statement Group
+          maxLength: 1
+        stmtGrpOverrideInd:
+          type: string
+          description: Statement Group Override
+          maxLength: 1
+    InsertStations:
+      description: Insert Stations
+      type: object
+      properties:
+        stmtInsertStation:
+          type: array
+          items:
+            type: string
+          maxItems: 6
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+    FieldMetadataArray:
+      type: array
+      items:
+        $ref: '#/components/schemas/FieldMetadataContentArray'
+    FieldMetadataContentArray:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+    StatementMsgProcessingMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        stmtMsgCd:
+          allOf:
+            - description: Description value for BC32 Statement Messages
+            - $ref: '#/components/schemas/FieldMetadataArray'
+        planId:
+          allOf:
+            - description: Description value for Pricing Plan
+            - $ref: '#/components/schemas/FieldMetadata'

@@ -1,0 +1,425 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Accrual Rules API
+  description: P1C Studio Experience API for Accrual Rules
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-05-30
+      affected-items:
+        - info:
+          changes:
+            - Creation of Accrual Rules Configuration API
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Accrual Rules
+    description: Accrual Rules API
+paths:
+  /{tenantUuid}/accrual-rules/{uniqueUuid}:
+    get:
+      tags:
+        - Accrual Rules
+      operationId: getAccrualRulesEntry
+      summary: Get accrual rules details
+      description: Display a single accrual rules record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/AccrualRulesGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/accrual-rules/list:
+    get:
+      tags:
+        - Accrual Rules
+      operationId: listAccrualRules
+      summary: List accrual rules
+      description: List all accrual rules for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/AccrualRulesList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/accrual-rules/group/{groupCode}:
+    get:
+      tags:
+        - Accrual Rules
+      operationId: getAccrualRulesGroup
+      summary: Get accrual rules group details
+      description: Display a accrual rules group record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: path
+          required: true
+          description: "Group Code (accrualCode) of the record to be looked up. Used in path"
+          schema:
+            type: string
+            example: "STD"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/AccrualRulesGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    AccrualRulesGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/AccrualRulesEntryDetails'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    AccrualRulesList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/AccrualRulesListDetails'
+    AccrualRulesListDetails:
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: record code - accrualCode
+          example: STD
+        groupName:
+          type: string
+          description: The business name to display
+          example: Standard
+    AccrualRulesGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        AccrualEntries:
+          type: array
+          items:
+            $ref: '#/components/schemas/AccrualEntries'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Accrual (Group)
+        groupName:
+          type: string
+          description: Name
+          example: Standard
+    AccrualEntries:
+      type: object
+      description: "All accrual entries order"
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        transCode:
+          type: string
+          maxLength: 2
+          description: The Transaction Code for the accrual table record
+          example: 25
+        fromReasonCode:
+          type: string
+          maxLength: 2
+          description: From range for reason codes for this accrual table record.
+          example: 00
+        toReasonCode:
+          type: string
+          maxLength: 2
+          description: To range for reason codes for this accrual table record.
+          example: 99
+    AccrualRulesEntryDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        accrualRules:
+          $ref: '#/components/schemas/AccrualRules'
+    GeneralEntry:
+      type: object
+      description: General (Entry)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Accrual (Entry)
+        accrualCode:
+          type: string
+          description: The user-defined accrual code
+          example: STD
+        groupName:
+          type: string
+          description: The business name to display
+          example: Standard
+        transCode:
+          type: string
+          maxLength: 2
+          description: The Transaction Code for the accrual table record
+          example: 25
+        fromReasonCode:
+          type: string
+          maxLength: 2
+          description: From range for reason codes for this accrual table record.
+          example: 00
+        toReasonCode:
+          type: string
+          maxLength: 2
+          description: To range for reason codes for this accrual table record.
+          example: 99
+    AccrualRules:
+      type: object
+      description: Accrual Rules details
+      properties:
+        accrueInterestInd:
+          type: string
+          description: Accrue interest indicator
+          enum: ["N", "Y"]
+        updateLoanInd:
+          type: string
+          description: Indicates whether the loan change date should be set
+          enum: ["N", "Y"]
+        transInitAccr:
+          type: string
+          description: The rule under which the system accrues interest for each Transaction / Reason Code
+          enum: ["P", "T"]
+        impairedIntInd:
+          type: string
+          description: Indicates if this Transaction / Reason Code should update the cardholder impaired interest amount
+          example: A
+        earlyPayoffPenalty:
+          type: string
+          description: Apply early payoff 
+          enum: ["N", "Y"]
+        transCat: 
+          type: string
+          description: Transaction Category
+          example: PRIN
+        transSubCat:
+          type: string
+          description: Transaction Sub-category
+          example: CASH
+        allowGenTrans:
+          type: string
+          description: Fee eligibility
+          enum: ["N", "Y"]
+        updateLoanBalance:
+          type: string
+          description: Update Loan Balance
+          enum: ["N", "Y"]
+        creditInterfaceOpt:
+          type: string
+          maxLength: 1
+          description: Credit Interface options
+          example: B
+        graceEligible:
+          type: string
+          description: Grace eligibility
+          enum: ["N", "Y"]
+        feeAmortOption:
+          type: string
+          description: Identifies transaction fees and transaction fee reversals that should be amortised when they post to accounts
+          example: "Y"
+        payAheadEligible:
+          type: string
+          description: This flag will specify whether the pay ahead amount is increasing or decreasing
+          example: A
+        updateDailyFeeInd:
+          type: string
+          description: Identify fee transactions that is included in the Daily Fee reversal evaluation
+          enum: ["N", "Y"]
+        autoIntAdj:
+          type: string
+          maxLength: 1
+          description: Indicates whether Automated Interest Adjustments should created for this Transaction Code
+          example: P
+        autoIntAdjPostOpt:
+          type: string
+          description: Auto Interest Adjustment Posting
+          enum: ["P", "C"]
+          example: P
+        autoIntAdjOnIntAdj:
+          type: string
+          description: Auto Interest Adjustment on interest
+          enum: ["N", "Y"]
+          example: "N"
+        autoFeeAdj:
+          type: string
+          description: Automatic Fee Adjustment
+          enum: ["N", "Y"]
+          example: "N"
+        backdatedIntOpt:
+          type: string
+          description: Backdated Interest option
+          enum: ["N", "Y"]
+          example: "N"
+        overrideSitOption:
+          type: string
+          description: Single item transfer routing
+          enum: ["N", "Y"]
+          example: "N"
+        update12moAmtOpt:
+          type: string
+          description: Update 12 Month Fee/Interest Accumulators
+          enum: ["N", "Y"]
+          example: "N"
+        transFeeInEffApr:
+          type: string
+          description: Include in Total Effective APR Disclosure
+          example: X
+        graceEvalBackdtTxn:
+          type: string
+          description: Reassess Grace for Backdated Transactions
+          enum: ["N", "Y"]
+          example: "N"
+        fyfOption:
+          type: string
+          description: First Year Fee Eligible
+          enum: ["N", "Y"]
+          example: "N"

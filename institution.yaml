@@ -1,0 +1,694 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Institution API
+  description: P1C Studio Experience API for Institution
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-06-10
+      affected-items:
+        - info:
+          changes:
+            - Creation of Institution Configuration API
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Institution
+    description: Institution API
+paths:
+  /{tenantUuid}/institution/{uniqueUuid}:
+    get:
+      tags:
+        - Institution
+      operationId: getInstitutionEntry
+      summary: Get institution details
+      description: Display a single institution record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/InstitutionGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/institution/list:
+    get:
+      tags:
+        - Institution
+      operationId: listInstitution
+      summary: List institution
+      description: List all institution for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/InstitutionList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/institution/configurations/list:
+    get:
+      tags:
+        - Institution
+      operationId: listInstitutionConfigurations
+      summary: List institution Configurations
+      description: List all institution configurations for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: search
+          in: query
+          required: false
+          description: "optional search string"
+          schema:
+            type: string
+            example: "standard"
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/InstitutionConfigurationsList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    InstitutionGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/InstitutionEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/InstitutionMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    InstitutionList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/InstitutionListDetails'
+    InstitutionListDetails:
+      type: object
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+        configCode: 
+          type: string
+          description: record code - institutionId
+          example: 300600
+        configName: 
+          type: string
+          description: institutionName
+          example: Federal Credit Union
+        configDescription: 
+          type: string
+          description: institutionDescription
+          example: The Federal Credit Union Config Definition
+    InstitutionConfigurationsList:
+      type: array
+      description: The list of all institution configurations
+      items: 
+        $ref: '#/components/schemas/InstitutionConfigListDetails'
+    InstitutionConfigListDetails:
+      type: object
+      description: The institution configuration list for records with either configUuid or groupCode.
+      properties:
+        title:
+          description: Configuration Table Name
+          type: string
+          example: Institution ID
+        collapse:
+          description: Control the collapse or expanded view of the product configurations
+          type: boolean
+          example: true
+        badge:
+          description: Count of records for the configuration table
+          type: integer
+          example: 50
+        apiCaller:
+          description: The API endpoint caller
+          type: string
+          example: institution
+        configurationTableList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationDetails'
+    ConfigurationDetails:
+      type: object
+      description: The configuration details by either configUuid or groupCode
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: "The unique id for lookup of data - /{tenantUuid}/{apiCaller}/{configUuid}"
+        groupCode:
+          type: string
+          description: "Group Code for lookup of data - /{tenantUuid}/{apiCaller}/group/{groupCode}"
+          example: null
+        name:
+          type: string
+          description: The display name of the product configuration record
+          example: "Federal Credit Union"
+        description:
+          type: string
+          description: The display description of the product configuration record
+          example: "The Federal Credit Union Config Definition"
+        type:
+          type: string
+          description: Institution Type Code
+          maxLength: 2
+          example: SC
+    InstitutionEntryDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/General'
+        address:
+          $ref: '#/components/schemas/Address'
+        contactDetails:
+          $ref: '#/components/schemas/ContactDetails'
+        subCorporationOption:
+          $ref: '#/components/schemas/SubCorporationOption'
+    General:
+      type: object
+      description: General
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Institution
+        institutionId:
+          type: string
+          description: Institution Id
+          maxLength: 6
+          example: 300600
+        institutionName:
+          type: string
+          description: Institution Name
+          maxLength: 30
+          example: "Federal Credit Union"
+        entryDescription:
+          type: string
+          description: Description
+          maxLength: 90
+          example: "The Federal Credit Union Config Definition"
+        type:
+          type: string
+          description: Generic Type for Institution Configuration List
+          example: SC
+    Address:
+      type: object
+      description: Institution Address details
+      properties:
+        institutionAddress1:
+          type: string
+          description: "The first line of the institution address"
+          maxLength: 30
+        institutionAddress2:
+          type: string
+          description: "The second line of the institution address"
+          maxLength: 30
+        institutionAddress3:
+          type: string
+          description: "The third line of the institution address"
+          maxLength: 30
+        institutionAddress4:
+          type: string
+          description: "The fourth line of the institution address"
+          maxLength: 30
+        institutionZipPc:
+          type: integer
+          description: "The fourth line of the institution address"
+          minimum: 0
+          maximum: 999999999
+    ContactDetails:
+      type: object
+      description: Institution Contact details
+      properties:
+        institutionPhone:
+          type: string
+          description: "Institution Phone number"
+          maxLength: 16
+        firstContact:
+          type: string
+          description: "Primary Contact Name"
+          maxLength: 30
+        firstPhone:
+          type: string
+          description: "Primary Contact Phone Number"
+          maxLength: 16
+        secondContact:
+          type: string
+          description: "Secondary Contact Name"
+          maxLength: 30
+        secondPhone:
+          type: string
+          description: "Secondary Contact Phone Number"
+          maxLength: 16
+    SubCorporationOption:
+      type: object
+      description: Sub Corporation Option
+      properties:
+        binBankId:
+          type: string
+          maxLength: 9
+          description: Primary BIN (first 6 char) + Bank ID (Last 3 char)
+        tranRout:
+          type: integer
+          minimum: 0
+          maximum: 999999999
+          description: Automatic Payment Routing/Transit No.
+        allowAltRt:
+          type: string
+          description: Alternate Bank Account Support
+          enum: ["N", "Y"]
+        autopayCode:
+          type: string
+          description: Automatic Payment Support
+          example: "Y"
+        pbpInd: 
+          type: string
+          description: Pay-By-Phone Support
+          enum: ["N", "Y"]
+        3dsPayInd:
+          type: string
+          description: 3DSecure Participation
+          example: "B"
+        mlaCode:
+          type: string
+          description: Military Lending Act Configuration links to BE03 Military Lending Config
+          example: "MLA"
+        credWatchInd:
+          type: string
+          description: Credit Watch Participation
+          enum: ["N", "Y"]
+        lsBypassInd:
+          type: string
+          description: Lost/Stolen Bypass for Single Item Transfers
+          enum: ["N", "Y"]
+        currConvFeeFlag:
+          type: string
+          description: Currency Conversion Fee in APR
+          example: "F"
+        falcsysInstitution:
+          type: string
+          maxLength: 20
+          description: Falcon Institution Name
+        instLogoId:
+          type: string
+          maxLength: 6
+          description: Institution Logo ID
+          example: AGENT
+        custSvcLevel:
+          type: string
+          maxLength: 1
+          description: Customer Service Level option
+        lsReissue:
+          type: string
+          maxLength: 1
+          description: Lost/Stolen Reissue Service Option
+        purgeFreq:
+          type: string
+          maxLength: 1
+          description: Purge Frequency
+        instantIssue:
+          type: string
+          maxLength: 1
+          description: Plastic Instant Issurance
+        vcfCdfOverrides:
+          type: object
+          description: Visa VCF and Mastercard CDF Overrides
+          properties: 
+            rptPackageOpt:
+              type: string
+              maxLength: 1
+              description: Report Package Option
+            vcfRptPkgFeesOpt:
+              type: string
+              maxLength: 1
+              description: Visa VCF Report Package Fees
+            cdfRptPkgFeesOpt:
+              type: string
+              maxLength: 1
+              description: Mastercard CDF Report Package Fees
+            vcfEmployeeIdOpt:
+              type: string
+              maxLength: 1
+              description: VCF Employee Id Option
+            cdfEmployeeIdOpt:
+              type: string
+              maxLength: 1
+              description: CDF Employee Id Option
+            vcfMobphOpt:
+              type: string
+              maxLength: 1
+              description: Visa VCF Mobile Phone Option
+            vcfIssShortName:
+              type: string
+              description: Visa VCF Short Name
+            vcfIssId:
+              type: string
+              description: Visa VCF Issuer ID
+            vcfProcId:
+              type: string
+              description: Visa VCF Process ID
+        settlementOverrides:
+          type: object
+          description: Settlement Overrides
+          properties:
+            settlementInd:
+              type: string
+              description: Settlement Processing Participation
+              enum: ["N", "Y"]
+            setlflgDfltFlag1:
+              type: string
+              maxLength: 1
+              description: Chargebacks and Retrievals Option
+            setlflgDfltFlag2:
+              type: string
+              maxLength: 1
+              description: Acquirer First Presentments Settlement Option
+            setlflgMethod:
+              type: string
+              maxLength: 1
+              description: Default Settlement Method
+            setlflgReimbFeeOpt:
+              type: string
+              maxLength: 1
+              description: Scheme Fee Reimbursement Option
+            setlflgMcIntfInd:
+              type: string
+              maxLength: 1
+              description: Mastercard 3rd Party Settlement Interface
+        safeHarborOverrides:
+          type: object
+          description: Safe Harbor Overrides
+          properties: 
+            safehrbrStdFee1:
+              type: integer
+              minimum: 0
+              maximum: 9999999999
+              format: int64
+              description: Maximum Safe Harbor Standard fee amount
+            safehrbrPnltyFee:
+              type: integer
+              minimum: 0
+              maximum: 9999999999
+              format: int64
+              description: Maximum Safe Harbor Standard fee amount
+            safehrbrPnltyEffdays:
+              type: integer
+              minimum: 0
+              maximum: 999
+              description: Safe Harbor Penalty Rate Effective number of days
+        chargeOffOverrides:
+          type: object
+          description: Charge Off Overrides
+          properties:
+            chgobalr:
+              type: string
+              description: Charge-Off Balance Remains
+              example: Q
+            coTxnAllowed:
+              type: string
+              description: Charge Off Transaction Posting Option 
+              example: P
+            coCobrTxnPosting:
+              type: string
+              description: Bypass Transaction Posting Business Rule 
+              example: "Y"
+            chgoffReversal:
+              type: string
+              maxLength: 1
+              description: Charge Off Reversals
+        extloyopFileExtract:
+          type: string
+          description: External Loyalty Participation
+          enum: ["N", "Y"]
+        acctStatMsg:
+          type: string
+          description: Account Status Default Statement Messages
+          enum: ["N", "Y"]
+        assocId:
+          type: string
+          minLength: 2
+          maxLength: 2
+          description: Association Id
+          example: AS
+        subscriberNo:
+          type: string
+          maxLength: 6
+          description: Credit Bureau Subscriber Number
+        autodispWaitPrd:
+          type: integer
+          minimum: 0
+          maximum: 99
+          description: Automatic Dispute Waiting Period
+          example: 10
+        autodispMxAuthDelay:
+          type: integer
+          minimum: 0
+          maximum: 99
+          description: Maximum Authorisation Delay Period
+          example: 7
+        autodispInvAcctOpt:
+          type: string
+          description: Account Status Default Statement Messages
+          enum: ["N", "Y"]
+        fastTrackOverrides:
+          type: object
+          description: Fast Track Overrides
+          properties:
+            fastTrackPartInd:
+              type: string
+              description: Fast Track Partner Indicator
+              example: "N"
+            fastTrackCriteriaCd:
+              type: string
+              description: Criteria Code link to BC68 Misc Criteria
+              example: R01
+        deconversionOptions:
+          type: object
+          description: Deconversion Options
+          properties:
+            dcnvProcessing:
+              type: string
+              description: Enable Deconversion Processing
+              enum: ["0", "1"]
+              example: "1"
+            dcnvDate:
+              type: string
+              format: date
+              description: Deconversion Date
+            dcnvProcId:
+              type: string
+              maxLength: 4
+              description: Deconversion Processing ID
+            dcnvStopAuthsDate:
+              type: string
+              format: date
+              description: Deconversion Stop Authorisations Date
+            dcnvAuthCode:
+              type: string
+              maxLength: 3
+              description: Deconversion Authorisation Configuration
+        ezenrol:
+          type: string
+          description: eZCard Internet Enrolment
+          enum: ["N", "Y"]
+        ezccmdtInd:
+          type: string
+          description: eZBusiness Interface Particpation
+          enum: ["N", "Y"]
+        ezaddendumInd:
+          type: string
+          description: eZBusiness Addendum Data Support
+          enum: ["N", "Y"]
+        instAddrCountry:
+          type: string
+          maxLength: 3
+          description: SEPA Country Code
+        creditorId:
+          type: string
+          maxLength: 35
+          description: SEPA Creditor ID
+        enrollOptOndot:
+          type: string
+          description: Ondot Enrollment Override Option
+        enrollOptZeta:
+          type: string
+          description: Zeta Enrollment Override Option
+        zetaBillOpt:
+          type: string
+          description: Zeta Client Billing Option
+        zetaBillTranCd: 
+          type: string
+          description: Zeta Client Billing Transaction Code Override
+    InstitutionMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        binBankId:
+          allOf:
+            - description: Description value for BC10 BIN Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        mlaCode:
+          allOf:
+            - description: Description value for BE03 Military Lending Act Config
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: MLA DEFAULT RULES, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        fastTrackCriteriaCd:
+          allOf:
+            - description: Description value for BC68 Misc Criteria Code Config
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: 5 DAY PAYMENT HOLD, uniqueId: e0512b8a-2874-194c-9850-cae618c0ca88}
+        dcnvAuthCode:
+          allOf:
+            - description: Description value for Auth Config
+            - $ref: '#/components/schemas/FieldMetadata'
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table

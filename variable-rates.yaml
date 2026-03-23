@@ -1,0 +1,276 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Variable Interest Rate Code API
+  description: P1C Studio Experience API for Variable Interest Rate Code
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-05-22
+      affected-items:
+        - info:
+          changes:
+            - Creation of Variable Interest Rate Code Configuration API
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Variable Interest Rates
+    description: Variable Interest Rate Code API
+paths:
+  /{tenantUuid}/variable-rates/{uniqueUuid}:
+    get:
+      tags:
+        - Variable Interest Rates 
+      operationId: getVariableRateCodeDetails
+      summary: Get variable interest rate code details
+      description: Display a single variable interest rate code record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/VariableRateCodeGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/variable-rates/list:
+    get:
+      tags:
+        - Variable Interest Rates 
+      operationId: listVariableRateCodes
+      summary: List variable interest rate codes 
+      description: List all variable interest rate codes for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/VariableRateCodeList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    VariableRateCodeGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/VariableRateCodeDetails'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    VariableRateCodeList:
+      description: Returns the variable interest rate code list
+      type: array
+      items: 
+        $ref: '#/components/schemas/VariableRatesListDetails'
+    VariableRatesListDetails:
+      type: object
+      description: Provide list of variable interest rate codes
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+          example: "d0e1d6e3-7632-b1ce-ca0c-6e6d0c8e7b28"
+        configCode: 
+          type: string
+          description: record code - rateCode
+          example: PR1
+        configName: 
+          type: string
+          description: the business name to display
+          example: PRIME RATE
+        configDescription: 
+          type: string
+          description: description to display
+          example: Variable Prime Interest Rates
+    VariableRateCodeDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        baseRates:
+          $ref: '#/components/schemas/BaseRates'
+        automaticUpdates:
+          $ref: '#/components/schemas/AutomaticUpdates'
+    GeneralEntry:
+      type: object
+      description: General info for Variable Interest Rate Code
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Variable Interest Rates
+        description:
+          type: string
+          description: Name
+          example: PRIME RATE
+        userDescription:
+          type: string
+          description: Description
+          example: Variable Prime Interest Rates
+    BaseRates:
+      type: object
+      description: Information on Base Rates
+      properties:
+        baseRate:
+          type: number
+          format: float
+          description: Variable Base Rate
+          minimum: 0
+          maximum: 9999.99
+        operator:
+          type: string
+          maxLength: 1
+          description: Mathematical Operator
+          example: "+"
+        nextBaseRate:
+          type: number
+          format: float
+          description: Next Base Rate
+          minimum: 0
+          maximum: 9999.99
+        nextBaseRateEffDte:
+          type: string
+          format: date
+          description: Next Base Rate Effective Date
+    AutomaticUpdates:
+      type: object
+      description: Information on Automatic Updates
+      properties:
+        autoUpdOpt:
+          type: string
+          description: Enable Auto Update Function
+          enum: ["N", "Y"]
+        autoUpdRateBasis:
+          type: string
+          description: Auto Update Rate Basis
+          enum: ["N", "Y"]
+        autoUpdAdjAmt:
+          type: number
+          format: float
+          description: Auto Update Adjustment Amount
+          minimum: 0
+          maximum: 9999.99
+        autoUpdAdjFactor:
+          type: string
+          description: Auto Update Adjustment Factor
+          example: "-"

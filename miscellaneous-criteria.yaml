@@ -1,0 +1,634 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Miscellaneous Criteria API
+  description: P1C Studio Experience API for Miscellaneous Criteria
+  version: 0.0.2
+  x-version-history:
+    0.0.1:
+      release-date: 2025-07-07
+      affected-items:
+        - info:
+          changes:
+            - Creation of Miscellaneous Criteria Configuration API
+    0.0.2:
+      release-date: 2025-12-05
+      affected-items:
+        - info:
+          changes:
+            - Add Sub Corp Support
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Miscellaneous Criteria
+    description: Miscellaneous Criteria API
+paths:
+  /{tenantUuid}/misc-criteria/{uniqueUuid}:
+    get:
+      tags:
+        - Miscellaneous Criteria
+      operationId: getMiscCriteriaEntry
+      summary: Get miscellaneous Criteria details
+      description: Display a single miscellaneous criteria record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/MiscCriteriaGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/misc-criteria/list:
+    get:
+      tags:
+        - Miscellaneous Criteria
+      operationId: listMiscCriteria
+      summary: List miscellaneous criteria
+      description: List all miscellaneous criteria for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/MiscCriteriaList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/misc-criteria/group/{groupCode}:
+    get:
+      tags:
+        - Miscellaneous Criteria
+      operationId: getMiscCriteriaGroup
+      summary: Get miscellaneous criteria group details
+      description: Display a miscellaneous criteria group record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: path
+          required: true
+          description: "Group Code {criteriaCd}{actionCd} of the record to be looked up. Used in path"
+          schema:
+            type: string
+            example: "R01"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/MiscCriteriaGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/misc-criteria/action-cd:
+    get:
+      tags:
+        - Miscellaneous Criteria
+      operationId: getMiscCriteriaActionCd
+      summary: Get miscellaneous criteria action code details
+      description: Display miscellaneous criteria records for the specified action code.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: criteriaCd
+          in: query
+          required: true
+          description: "The criteria code of the record to be looked up"
+          schema:
+            type: string
+            example: "R01"
+        - name: actionCd
+          in: query
+          required: true
+          description: "The action code of the record to be looked up"
+          schema:
+            type: string
+            example: "CACT"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/MiscCriteriaActionCdDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    MiscCriteriaGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/MiscCriteriaEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/MiscCriteriaMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    MiscCriteriaList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/MiscCriteriaListDetails'
+    MiscCriteriaListDetails:
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: criteria code - criteriaCd
+          example: R01
+        groupName:
+          type: string
+          description: The group name
+          example: "STANDARD"
+        groupDescription:
+          type: string
+          description: The group description
+          example: "Card De-Activation Order"
+    MiscCriteriaGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        ActionCodes:
+          type: array
+          items:
+            $ref: '#/components/schemas/GroupActionCodes'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Miscellaneous Criteria (Group)
+        groupCode:
+          type: string
+          description: criteria code - criteriaCd
+          example: R01
+        groupName:
+          type: string
+          description: Name
+          example: "STANDARD"
+        groupDescription:
+          type: string
+          description: Description
+          example: "Card De-Activation Order"
+    GroupActionCodes:
+      type: object
+      description: Action Codes included in the Miscellaneous Criteria Group
+      properties:
+        actionCd:
+          type: string
+          description: Action code
+          example: CACT
+        actionCdEntries:
+          type: integer
+          description: No of entries
+          example: 1
+    MiscCriteriaActionCdDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralActionCode'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationTestingOrder'
+    GeneralActionCode:
+      type: object
+      description: General (Action Code)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Miscellaneous Criteria (Action Code)
+        actionCd:
+          type: string
+          description: Action code
+          example: CACT
+    ConfigurationTestingOrder:
+      type: object
+      description: "Configuration Testing Order These configurations are included in this group. Drag and drop to change the order in which they are tested against cardholder accounts."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        description:
+          type: string
+          description: Miscellaneous Criteria (Entry)
+          maxLength: 30
+          example: "CARD ORDER ACTIVATION"
+        testSeq:
+          type: string
+          description: Testing Order
+          example: 10
+        qualSet:
+          type: string
+          description: Business Rule
+          example: DOACT
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+        metadata:
+          $ref: '#/components/schemas/MiscCriteriaGroupMetadata'
+    MiscCriteriaGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: DO CARD DEACTIVATION, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+    MiscCriteriaEntryDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        criteria:
+          $ref: '#/components/schemas/Criteria'
+        supplementalConfig:
+          $ref: '#/components/schemas/SupplementalConfig'
+    GeneralEntry:
+      type: object
+      description: General (Entry)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Miscellaneous Criteria (Entry)
+        groupName:
+          type: string
+          description: Configuration Group
+          example: "STANDARD"
+        actionCode:
+          type: string
+          description: action code - actionCd
+          example: CACT
+        description:
+          type: string
+          description: Name
+          example: "CARD ORDER ACTIVATION"
+        entryDescription:
+          type: string
+          description: Name
+          example: "Set de-activation status based on business criteria"
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+    Criteria:
+      type: object
+      description: Criteria Business rule
+      properties:
+        qualSet:
+          type: string
+          description: Business Rule
+          example: DOACT
+    SupplementalConfig:
+      type: object
+      description: Supplemental Configuration
+      properties:
+        msgCd:
+          type: string
+          description: Statement Message - Links to BC32 Statement Message
+        letterId:
+          type: string
+          description: Letter - Links to Letter Text
+        svcTask:
+          type: string
+          description: Service Task / Auto-Activity
+          maxLength: 5
+        campaignId:
+          type: string
+          description: Campaign Id
+          maxLength: 8
+        acctUpdVal:
+          type: string
+          description: Account Update Value
+          maxLength: 8
+        status:
+          type: string
+          description: Company Rebate Status
+          maxLength: 1
+          example: 8
+        newBillCode:
+          type: string
+          description: New Billing Code - Links to BC01 Billing Codes
+          example: NOFINCHG
+        newProductCode:
+          type: string
+          description: New Product Code - Links to Products
+          maxLength: 3
+        newSubProduct:
+          type: string
+          description: New Sub Product Code - Links to Products
+          maxLength: 3
+        newPlasSufx:
+          type: string
+          description: New Plastic Suffix - Links to BC54 Plastic Suffix
+          maxLength: 3
+        newPlasticInd:
+          type: string
+          description: New Replacement Card
+          example: "Y"
+        ovrCardDelOpt:
+          type: string
+          description: Override Card Delivery Option - Links to BC41 Generic Value with Criteria Code DMC
+          maxLength: 1
+          example: F
+        ovrPinDelOpt:
+          type: string
+          description: Override PIN Delivery Option - Links to BC41 Generic Value with Criteria Code DMP
+          maxLength: 1
+          example: B
+        cisIntfInd:
+          type: string
+          description: CIS Interface file
+          example: "Y"
+        ddDeferCancelInd:
+          type: string
+          description: Defer Direct Debit
+          example: "D"
+        actvStatus:
+          type: string
+          description: Card Activation
+          example: "AF"
+        clrPrevExpDt:
+          type: string
+          description: Clear Previous Expiration Date
+          enum: ["N", "Y"]
+          example: "Y"
+        transCd:
+          type: string
+          description: Transaction Code - Links to BC48 Transaction Code
+          maxLength: 2
+        reasCd:
+          type: string
+          description: Reason Code - Links to BC48 Transaction Code
+          maxLength: 2
+        descCd:
+          type: string
+          description: Description Code - Links to BC48 Transaction Code
+          maxLength: 2
+        prftCode:
+          type: string
+          description: Profit Code
+        planId:
+          type: string
+          description: Plan ID - Links to BC19 Plans
+        deliveryOption: 
+          type: string
+          description: Delivery Option - Links to BC41 Generic value of "EDM" 
+        numberOfDays:
+          type: integer
+          description: Used in conjunction with different Action Codes
+        pyddSchedId:
+          type: string
+          description: Payment Due Processing Schedule
+          maxLength: 5
+        blockReclass:
+          type: string
+          description: Block Relcass Code - Links to BC72 Block Reclass Config
+        triggeredAction1:
+          type: string
+          description: Account Action Trigger 1
+          maxLength: 4
+        triggeredAction2:
+          type: string
+          description: Account Action Trigger 2
+          maxLength: 4
+        adjustDays:
+          type: integer
+          description: Adjustment Days 
+          minimum: 0
+          maximum: 99
+        adjustMonths:
+          type: integer
+          description: Adjustment Months
+          minimum: 0
+          maximum: 99
+        fromPlanId:
+          type: string
+          description: Disqualified from Plan - Links to BC19 Plans
+          maxLength: 6
+    MiscCriteriaMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: DO CARD DEACTIVATION, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        msgCd:
+          allOf:
+            - description: Description value for BC32 Statement Message
+            - $ref: '#/components/schemas/FieldMetadata'
+        letterId:
+          allOf:
+            - description: Description value for Letter Text
+            - $ref: '#/components/schemas/FieldMetadata'
+        newBillCode:
+          allOf:
+            - description: Description value for BC01 Billing Codes
+            - $ref: '#/components/schemas/FieldMetadata'
+        newProductSubProductCode: 
+          allOf:
+            - description: Description value for New Product - newProductCode + newSubProduct
+            - $ref: '#/components/schemas/FieldMetadata'
+        newPlasSufx: 
+          allOf:
+            - description: Description value for BC54 New Plastic Suffix
+            - $ref: '#/components/schemas/FieldMetadata'
+        ovrCardDelOpt: 
+          allOf:
+            - description: Description value for BC41 Generic value of DMC - Override Card Delivery Option
+            - $ref: '#/components/schemas/FieldMetadata'
+        ovrPinDelOpt:
+          allOf:
+            - description: Description value for BC41 Generic value of DMP - Override PIN Delivery Option
+            - $ref: '#/components/schemas/FieldMetadata'
+        transReasDescCd:
+          allOf:
+            - description: Description value for BC48 Transaction Reason Description Code
+            - $ref: '#/components/schemas/FieldMetadata'
+        planId:
+          allOf:
+            - description: Description value for BC19 Plan ID
+            - $ref: '#/components/schemas/FieldMetadata'
+        deliveryOption:
+          allOf:
+            - description: Description value for BC41 Generic value of EDM
+            - $ref: '#/components/schemas/FieldMetadata'
+        blockReclass:
+          allOf:
+            - description: Description value for BC72 Block Relcass Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        fromPlanId:
+          allOf:
+            - description: Description value for BC19 Plans
+            - $ref: '#/components/schemas/FieldMetadata'
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table

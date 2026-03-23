@@ -1,0 +1,494 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Transaction Fees API
+  description: P1C Studio Experience API for Transaction Fees
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-25
+      affected-items:
+        - info:
+          changes:
+            - Creation of Transaction Fees Configuration API
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Transaction Fees
+    description: Transaction Fees API
+paths:
+  /{tenantUuid}/transaction-fees/{uniqueUuid}:
+    get:
+      tags:
+        - Transaction Fees
+      operationId: getTransactionFeeEntry
+      summary: Get transaction fee details
+      description: Display a single transaction fee record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionFeesGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/transaction-fees/list:
+    get:
+      tags:
+        - Transaction Fees
+      operationId: listTransactionFees
+      summary: List transaction fees
+      description: List all transaction fees for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionFeesList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/transaction-fees/group/{feeCode}:
+    get:
+      tags:
+        - Transaction Fees
+      operationId: getTransactionFeeGroup
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: feeCode
+          in: path
+          required: true
+          description: "Group Code (feeCode) of the record to be looked up. Used in path"
+          schema:
+            type: string
+            example: "STD"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionFeesGroupDetails'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  schemas:
+    TransactionFeesGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/TransactionFeesEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/TransactionFeesMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    TransactionFeesList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/TransactionFeesListDetails'
+    TransactionFeesListDetails:
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: record code - feeCode
+          example: STD
+        groupName:
+          type: string
+          description: The business name to display
+          example: Standard
+        groupDescription:
+          type: string
+          description: Description to display
+          example: Standard fees
+    TransactionFeesGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationTestingOrder'
+    TransactionFeesGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: Business Rule, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Transaction Fee (Group)
+        groupName:
+          type: string
+          description: Name
+          maxLength: 30
+          example: Standard
+        groupDescription:
+          type: string
+          description: Description
+          maxLength: 90
+          example: Standard transaction fees
+    ConfigurationTestingOrder:
+      type: object
+      description: "Configuration Testing Order These configurations are included in this group. Drag and drop to change the order in which they are tested against cardholder accounts."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        tcRc:
+          type: string
+          description: TC/RC
+          maxLength: 5
+          example: 5/00
+        description:
+          type: string
+          description: Transaction Fee (Entry)
+          maxLength: 30
+          example: Transaction Fee (Entry)
+        testSeq:
+          type: string
+          description: Testing Order
+          example: 10
+        qualSet:
+          type: string
+          description: Business Rule
+          example: Business Rule
+        metadata:
+          $ref: '#/components/schemas/TransactionFeesGroupMetadata'
+    TransactionFeesEntryDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        transaction:
+          $ref: '#/components/schemas/Transaction'
+        businessRule:
+          $ref: '#/components/schemas/BusinessRule'
+        fees:
+          $ref: '#/components/schemas/Fees'
+        generatedTransaction:
+          $ref: '#/components/schemas/GeneratedTransaction'
+        description:
+          $ref: '#/components/schemas/Description'
+        messageContent:
+          $ref: '#/components/schemas/MessageContent'
+        frontLoadedInterestRate:
+          $ref: '#/components/schemas/FrontLoadedInterestRate'
+        foreignTransaction:
+          $ref: '#/components/schemas/ForeignTransaction'
+        feeRoutingOption:
+          $ref: '#/components/schemas/FeeRoutingOption'
+    GeneralEntry:
+      type: object
+      description: General (Entry)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Transaction Fee (Entry)
+        groupCode:
+          type: string
+          description: record code - feeCode
+          example: STD
+        groupName:
+          type: string
+          description: Configuration Group
+          example: Standard
+        description:
+          type: string
+          description: Name
+          maxLength: 30
+          example: Name
+        entryDescription:
+          type: string
+          description: Description
+          maxLength: 90
+          example: Description
+    Transaction:
+      type: object
+      description: Transaction
+      properties:
+        keyTran:
+          type: string
+          description: Transaction Code
+          example: 00
+        keyReason:
+          type: string
+          description: Reason Code
+          example: 00
+    BusinessRule:
+      type: object
+      description: Business Rule
+      properties:
+        qualSet:
+          type: string
+          description: Business Rule
+          example: NMFEE
+        continueTest:
+          type: string
+          description: Continue test if account meets criteria
+          example: Y
+    Fees:
+      type: object
+      description: Fees
+      properties:
+        feeIndFromDt:
+          type: integer
+          minimum: -999999999
+          maximum: 999999999
+          description: Applicable From Date
+          example: 0
+        feeIndToDt:
+          type: integer
+          minimum: -999999999
+          maximum: 999999999
+          description: Applicable To Date
+          example: 0
+        minFee:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 99999.99
+          description: Minimum Fee
+          example: 0.00
+        maxFee:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 99999.99
+          description: Maximum Fee
+          example: 0.00
+        formula:
+          type: string
+          description: Formula
+          maxLength: 40
+          example: 0
+    GeneratedTransaction:
+      type: object
+      description: "The transaction code and reason generated for the account."
+      properties:
+        genTrans:
+          type: integer
+          minimum: 0
+          maximum: 99
+          description: Transaction Code
+          example: 0
+        reason:
+          type: string
+          maxLength: 2
+          description: Reason Code
+          example: XX
+    Description:
+      type: object
+      description: Description
+      properties:
+        descriptionCode:
+          type: integer
+          minimum: 0
+          maximum: 99
+          description: Description Code
+          example: 00
+    MessageContent:
+      type: object
+      description: Message Content
+      properties:
+        statementMsg:
+          type: string
+          description: Statement Message
+          example: Statement Message
+    FrontLoadedInterestRate:
+      type: object
+      description: Front Loaded Interest Rate
+      properties:
+        flInterestRate:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 999.999999
+          description: Front Loaded Interest Rate
+          example: 0.00
+    ForeignTransaction:
+      type: object
+      description: "Specify whether this transaction fee should apply to domestic or international transactions."
+      properties:
+        foreignTranInd:
+          type: string
+          description: Foreign Transaction Type
+          example: Foreign Transaction Type
+    FeeRoutingOption:
+      type: object
+      description: "Choose whether transaction routing configuration is used to determine the plan the fee should post to."
+      properties:
+        feeRoutingInd:
+          type: string
+          description: Select a Routing Option
+          enum: ["N", "Y"]
+          default: "Y"
+    TransactionFeesMetadata:
+      type: object
+      description: Field metadata
+      properties:
+        statementMsg:
+          allOf:
+            - description: Description value for Statement Message
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: Statement Message, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: Business Rule, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter

@@ -1,0 +1,406 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Transaction Codes API
+  description: P1C Studio Experience API for Transaction Codes
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-05-26
+      affected-items:
+        - info:
+          changes:
+            - Creation of Transaction Codes API
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Transaction Codes
+    description: Transaction Codes API
+paths:
+  /{tenantUuid}/transaction-codes/{uniqueUuid}:
+    get:
+      tags:
+        - Transaction Codes 
+      operationId: getTransactionCodeDetails
+      summary: Get Transaction Code details
+      description: Display a single transaction code record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionCodeGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/transaction-codes/list:
+    get:
+      tags:
+        - Transaction Codes
+      operationId: listTransactionCodes
+      summary: List transaction codes 
+      description: List all transaction codes for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/TransactionCodeList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    TransactionCodeGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/TransactionCodeDetails'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    TransactionCodeList:
+      description: Returns the transaction codes list
+      type: array
+      items: 
+        $ref: '#/components/schemas/TransactionCodeListDetails'
+    TransactionCodeListDetails:
+      type: object
+      description: Provide list of transaction codes
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+          example: "d0e1d6e3-7632-b1ce-ca0c-6e6d0c8e7b28"
+        configCode: 
+          type: string
+          description: record code - tranCode & reasonCode
+          example: 8020
+        configName: 
+          type: string
+          description: the business name to display - description field
+          example: CASH ADVANCE FEE
+        configDescription: 
+          type: string
+          description: description to display
+          example: Transaction Code for Cash Advance Fees
+    TransactionCodeDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        adjustmentTcRc:
+          $ref: '#/components/schemas/AdjustmentTcRc'
+        reversalTcRc:
+          $ref: '#/components/schemas/ReversalTcRc'
+        automaticLetters:
+          $ref: '#/components/schemas/AutomaticLetters'
+        advancedOptions:
+          $ref: '#/components/schemas/AdvancedOptions'
+        metadata:
+          $ref: '#/components/schemas/TransactionCodesMetadata'
+    GeneralEntry:
+      type: object
+      description: General info for transaction codes
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Transaction Code Data
+        description:
+          type: string
+          description: Name
+          example: CASH ADVANCE FEE
+        userDescription:
+          type: string
+          description: Description
+          example: Transaction Code for Cash Advance Fees
+        tranCode:
+          type: string
+          maxLength: 2
+          description: Transaction Code
+          example: 80
+        reasonCode:
+          type: string
+          maxLength: 2
+          description: Reason Code
+          example: 20
+        descCode:
+          type: string
+          maxLength: 2
+          description: Description Code
+          example: 01
+        languageCode:
+          type: string
+          description: Language Code, Space - English (Default)
+          example: 
+    AdjustmentTcRc:
+      type: object
+      description: Information on adjustment transaction and reason code
+      properties:
+        debitTranCode:
+          type: string
+          maxLength: 2
+          description: Debit Transaction Code
+          example: 70
+        debitReasonCode:
+          type: string
+          maxLength: 2
+          description: Debit Reason Code
+          example: 25
+        creditTranCode:
+          type: string
+          maxLength: 2
+          description: Credit Transaction Code
+          example: 60
+        creditReasonCode:
+          type: string
+          maxLength: 2
+          description: Credit Reason Code
+          example: 15
+    ReversalTcRc:
+      type: object
+      description: Information on reversal transaction and reason code
+      properties:
+        reversalTranCode:
+          type: string
+          maxLength: 2
+          description: Reversal Transaction Code
+          example: 90
+        reversalReasonCode:
+          type: string
+          maxLength: 2
+          description: Reversal Reason Code
+          example: 10
+    AutomaticLetters:
+      type: object
+      description: Information on automatic letters
+      properties:
+        autoLetterId1:
+          type: string
+          maxLength: 5
+          description: Automatic letter 1
+          example: L0001
+        autoLetterId2:
+          type: string
+          maxLength: 5
+          description: Automatic letter 2
+          example: L0002
+        autoLetterId3:
+          type: string
+          maxLength: 5
+          description: Automatic letter 3
+          example: L0003
+    AdvancedOptions:
+      type: object
+      description: Advanced options
+      properties:
+        sortOrder:
+          type: integer
+          minimum: 0
+          maximum: 9
+          description: Sort Order Numeric Set between 0 - 9
+          example: 1
+        displayOption:
+          type: string
+          description: Display Options from Valid Values
+          example: "S"
+        tranCatInd:
+          type: string
+          description: Transaction Category Indicator from Valid Values
+          example: "F"
+        sicCode:
+          type: string
+          maxLength: 4
+          description: Sic code from bc29 sic code description
+          example: 3005
+        onlMonCapShop:
+          type: integer
+          minimum: 0
+          maximum: 999
+          description: Capture shop - identification number of where the transaction was captured
+        onlMonMerchId:
+          type: integer
+          description: Merchant Account Identification Number
+          example: 123456789000000000
+        merchSetlEligInd:
+          type: string
+          maxLength: 1
+          description: Indicates whether the transaction is to be sent to the merchant settlement system
+          example: A
+        genTranSetlMerch:
+          type: string
+          description: Specifies the Merchant ID to be put on an internally generated transaction
+          example: C
+        tcReserved:
+          type: string
+          description: Indicates if the transaction/reason code is reserved for use by internal operators in the Reject Repair subsystem
+          enum: ["N", "Y"]
+          default: "N"
+        onlineMntryInd:
+          type: string
+          description: Online Monetary Restricted Indicator
+          enum: ["N", "Y"]
+          default: "N"
+        multicurrencyStatCat:
+          type: integer
+          minimum: 90
+          maximum: 99
+          description: Multi-currency Statistic Category field
+          example: 95
+    TransactionCodesMetadata:
+      type: object
+      description: Field metadata
+      properties:
+        languageCode:
+          allOf:
+            - description: Description value for lauguage code (Space or null) - set to English (Default)
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: English (Default)}
+        autoLetterId1:
+          allOf:
+            - description: Description value for letter ID 1
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: GENERIC LETTER 1, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        autoLetterId2:
+          allOf:
+            - description: Description value for letter ID 2
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: GENERIC LETTER 2, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        autoLetterId3:
+          allOf:
+            - description: Description value for letter ID 3
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: GENERIC LETTER 3, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        sicCode:
+          allOf:
+            - description: Description value for sic Code from BC29
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: BRITISH AIRWAYS, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table

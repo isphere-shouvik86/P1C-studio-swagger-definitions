@@ -1,0 +1,460 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Loyalty Program API
+  description: P1C Studio Expierience API for Loyalty Program
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-10-14
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Loyalty Program endpoints
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Loyalty Program 
+    description: Loyalty Program API
+
+paths:
+  /{tenantUuid}/loyalty-program/{uniqueUuid}:
+    get:
+      tags:
+        - Loyalty Program
+      operationId: getLoyaltyProgramDetails
+      summary: Get Loyalty Program entry details
+      description: Display a single loyalty program record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"   
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoyaltyProgramGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/loyalty-program/list:
+    get:
+      tags:
+        - Loyalty Program
+      operationId: listLoyaltyProgramConfigs
+      summary: List Loyalty Program
+      description: List all Loyalty Program configs for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoyaltyProgramList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    LoyaltyProgramGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/LoyaltyProgramDetails'
+        metadata:
+          $ref: '#/components/schemas/LoyaltyProgramMetadata'
+    LoyaltyProgramList:
+      description: Returns the Loyalty Program list
+      type: array
+      items: 
+        $ref: '#/components/schemas/LoyaltyProgramListDetails'
+    LoyaltyProgramListDetails:
+      description: Loyalty Program list details
+      type: object
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+        configName: 
+          type: string
+          description: the config name to display
+        configDescription: 
+          type: string
+          description: description to display  
+    LoyaltyProgramDetails:
+      description: Loyalty Program details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        loyaltyGroups:
+          $ref: '#/components/schemas/LoyaltyGroups'
+        membershipEnrolments:
+          $ref: '#/components/schemas/MembershipEnrolments'
+        loyaltyRedemptionDetails:
+          $ref: '#/components/schemas/LoyaltyRedemptionDetails'
+        correspondence: 
+          $ref: '#/components/schemas/Correspondence'
+    GeneralEntry:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Loyalty Program
+        description: 
+          type: string
+          description: Name
+          example: HHONORS PLT STANDARD
+        userDescription:
+          type: string
+          description: Description
+          example: HHONORS PLT STANDARD PROGRAM
+        rewardType:
+          type: string
+          description: Reward Type - Cash or Point
+          enum: ["C", "P"]
+        effectiveDate:
+          type: string
+          description: Effective From Date
+          format: date
+        endDate:
+          type: string
+          description: Effective To Date
+          format: date
+        administeredBy:
+          type: string
+          description: Administered By
+          enum: ["I", "E", "X"]
+        vendorIntfCode:
+          type: string
+          description: Vendor Interface from BC51 CIS Interface
+    LoyaltyGroups:
+      type: array
+      items: 
+        $ref: '#/components/schemas/LoyaltyGroupDetails'
+    LoyaltyGroupDetails:
+      type: object
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        name:
+          type: string
+          example: HILTON HHONORS
+          description: Loyalty Group Description
+    MembershipEnrolments:
+      description: Membership and Enrolments Configurations
+      type: object
+      properties:
+        memberNumber:
+          type: string
+          description: Membership Number Required
+          enum: ["Y", "N"]
+        memNbrUpdtOpt:
+          type: string
+          description: Membership Number Updates
+          enum: ["N", "L", "P", "B"]
+        autoEnrollInd:
+          type: string
+          description: Automatic Enrolments
+          enum: ["Y", "N"]
+        autoEnrollQset:
+          type: string
+          description: Automatic Enrolment Business Rule
+        advancedOptions:
+          type: object
+          properties:
+            holdPointsQset:
+              type: string
+              description: Suspend Points Earned Business Rule
+            cnclPointsQset:
+              type: string
+              description: Cancel Enrolment Business Rule
+            miscFeeCode:
+              type: string
+              description: Loyalty Fee Configuration from BC65
+            partnerId:
+              type: string
+              description: Loyalty Partner ID from BC41
+            memNbrValidPgm:
+              type: string
+              description: Member Number Validation Program
+              maxLength: 8
+            memNbrSourceFieldNbr:
+              type: string
+              description: External Member Number Source
+            memNameSrcFieldNbr:
+              type: string
+              description: External Member Name Source 
+    LoyaltyRedemptionDetails:
+      description: Loyalty Redemption Details Configurations
+      type: object
+      properties:
+        methodRedemption:
+          type: string
+          description: Redemption Method
+          enum: ["AC", "PF", "MR", "VR"]
+        freqRedemption:
+          type: string
+          description: Redemption Frequency
+          maxLength: 1
+        redemptionQset:
+          type: string
+          description: Redemption Business Rule
+        roundingMethod: 
+          type: string
+          description: Rounding Method
+          enum: ["S", "U", "D", "N"]
+        redemptionPointValue:
+          type: number 
+          format: float
+          description: Redemption Point Value
+          minimum: 0.00
+          maximum: 99.99999
+        redemptionPointsPer:
+          type: number
+          description: Redemption Points Per Voucher
+          minimum: 0
+          maximum: 9999999
+        redemptionPointMin:
+          type: number
+          description: Redemption Points Min
+          minimum: 0
+          maximum: 9999999
+        redemptionPointMax:
+          type: number
+          description: Redemption Point Max
+          minimum: 0
+          maximum: 9999999
+        redemptionBasis:
+          type: string
+          description: Redemption Basis
+        nbrExpireCycles:
+          type: string
+          description: Point Expiry Cycles
+          maxLength: 2
+        redemptFeatureLvl:
+          type: string
+          description: Feature Level Redemptions 
+          maxLength: 1
+        redemptionNegPoints:
+          type: string
+          description: Negative Points Allowed
+          enum: ["Y", "N"]
+        redemptionTranCd:
+          type: string
+          description: Cash Redemption Transaction Code
+          maxLength: 2
+        redemptionReasCd:
+          type: string
+          description: Cash Redemption Reason Code
+          maxLength: 2
+        redemptionDescCd:
+          type: string
+          description: Cash Redemption Description Code
+          maxLength: 2
+    Correspondence:
+      description: Correspondence Configurations
+      type: object
+      properties:
+        redemptionLtrId:
+          type: string
+          description: Redemption Letter from Letter Text
+        redemptionStmtMsg:
+          type: string
+          description: Redemption Statement Message from BC32
+        stmtProcessCd:
+          type: string
+          description: Statement Processing Configuration from BC38
+        billDayAutoLtrType:
+          type: string
+          description: Automatic Letter Type - Bill Day from BC16
+        monthEndAutoLtrType:
+          type: string
+          description: Automatic Letter Type - Bill Month from BC16
+        stmtActIntfOpt:
+          type: string
+          description: Statement Activity Interface Option
+          maxLength: 1
+        stmtActFbRejOpt:
+          type: string
+          description: Statement Activity Reject Option
+          maxLength: 1
+        stmtActFbRejLtrid:
+          type: string
+          description: Statement Activity Reject Letter from Letter Text
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        groupCode:
+          type: string
+          description: Configuration group code for lookup of data from linked table
+    LoyaltyProgramMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        autoEnrollQset:
+          allOf:
+            - description: Automatic Enrolment Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        holdPointsQset:
+          allOf:
+            - description: Suspend Points Earned Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        cnclPointsQset:
+          allOf:
+            - description: Cancel Enrolment Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        redemptionQset:
+          allOf:
+            - description: Redemption Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        redemptionLtrId:
+          allOf:
+            - description: Redemption Letter Text
+            - $ref: '#/components/schemas/FieldMetadata'
+        redemptionStmtMsg:
+          allOf:
+            - description: Redemption Statement Message
+            - $ref: '#/components/schemas/FieldMetadata'
+        stmtProcessCd:
+          allOf:
+            - description: Statement Processing Configuration
+            - $ref: '#/components/schemas/FieldMetadata'
+        billDayAutoLtrType:
+          allOf:
+            - description: Automatic Letter Type - Bill Day
+            - $ref: '#/components/schemas/FieldMetadata'
+        monthEndAutoLtrType:
+          allOf:
+            - description: Automatic Letter Type - Month End
+            - $ref: '#/components/schemas/FieldMetadata'
+        stmtActFbRejLtrid:
+          allOf:
+            - description: Statement Activity Reject Letter
+            - $ref: '#/components/schemas/FieldMetadata'

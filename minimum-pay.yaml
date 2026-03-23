@@ -1,0 +1,502 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Minimum Payment API
+  description: P1C Studio Experience API for Minimum Payment
+  version: 0.0.3
+  x-version-history:
+    0.0.1:
+      release-date: 2025-06-02
+      affected-items:
+        - info:
+          changes:
+            - Creation of Minimum Payment Configuration API
+    0.0.3:
+      release-date: 2025-12-04
+      affected-items:
+        - info: 
+          changes: 
+            - Add Sub Corp Support
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Minimum Payment
+    description: Minimum Payment API
+paths:
+  /{tenantUuid}/minimum-payment/{uniqueUuid}:
+    get:
+      tags:
+        - Minimum Payment
+      operationId: getMinimumPaymentEntry
+      summary: Get minimum payment details
+      description: Display a single minimum payment record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the record to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/MinimumPaymentGetResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/minimum-payment/list:
+    get:
+      tags:
+        - Minimum Payment
+      operationId: listMinimumPayment
+      summary: List minimum payment
+      description: List all minimum payment for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/MinimumPaymentList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/minimum-payment/group/{groupCode}:
+    get:
+      tags:
+        - Minimum Payment
+      operationId: getMinimumPaymentGroup
+      summary: Get minimum payment group details
+      description: Display a minimum payment group record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: path
+          required: true
+          description: "Group Code (minimum) of the record to be looked up. Used in path"
+          schema:
+            type: string
+            example: "M01"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/MinimumPaymentGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    MinimumPaymentGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+          example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+        data:
+          $ref: '#/components/schemas/MinimumPaymentEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/MinimumPaymentMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    MinimumPaymentList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/MinimumPaymentListDetails'
+    MinimumPaymentListDetails:
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: record code - minimum
+          example: M01
+        groupName:
+          type: string
+          description: The group name
+          example: "Minimum Pay 01"
+        groupDescription:
+          type: string
+          description: The group description
+          example: "0 MIN PAY LOST/FRAUD"
+    MinimumPaymentGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Products'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationTestingOrder'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Minimum Payment (Group)
+        groupName:
+          type: string
+          description: Name
+          example: "Minimum Pay 01"
+        groupDescription:
+          type: string
+          description: Description
+          example: "0 MIN PAY LOST/FRAUD"
+    Products:
+      type: object
+      description: "This configuration is used in the following products."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        name:
+          description: Products
+          type: string
+          example: My Bank Visa Classic
+    ConfigurationTestingOrder:
+      type: object
+      description: "Configuration Testing Order These configurations are included in this group. Drag and drop to change the order in which they are tested against cardholder accounts."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        description:
+          type: string
+          description: Minimum Payment (Entry)
+          maxLength: 30
+          example: "0 MIN PAY LOST/FRAUD"
+        testSeq:
+          type: string
+          description: Testing Order
+          example: 10
+        qualSet:
+          type: string
+          description: Business Rule
+          example: MINPY
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+        metadata:
+          $ref: '#/components/schemas/MinimumPayGroupMetadata'
+    MinimumPayGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: MINPAY FOR LOST/FRD, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+    MinimumPaymentEntryDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        businessRule:
+          $ref: '#/components/schemas/BusinessRule'
+        effectiveDates:
+          $ref: '#/components/schemas/EffectiveDates'
+        minPaymentAmount:
+          $ref: '#/components/schemas/MinPaymentAmount'
+        minPaymentRounding:
+          $ref: '#/components/schemas/MinPaymentRounding'
+        loanMinPaymentVariance:
+          $ref: '#/components/schemas/LoanMinPaymentVariance'
+        minimumPaymentType:
+          $ref: '#/components/schemas/MinimumPaymentType'
+        skipPayment:
+          $ref: '#/components/schemas/SkipPayment'
+        messageContent:
+          $ref: '#/components/schemas/MessageContent'
+        DefaultEntryIndicator:
+          $ref: '#/components/schemas/DefaultEntryIndicator'
+    GeneralEntry:
+      type: object
+      description: General (Entry)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Minimum Payment (Entry)
+        minimum:
+          type: string
+          description: The user-defined minimum code
+          example: M01
+        groupName:
+          type: string
+          description: Configuration Group
+          example: "Minimum Pay 01"
+        description:
+          type: string
+          description: Name
+          example: "0 MIN PAY LOST/FRAUD"
+        entryDescription:
+          type: string
+          description: Description
+          example: Zero minimum pay for lost and fraud
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+    BusinessRule:
+      type: object
+      description: Business Rule
+      properties:
+        qualSet:
+          type: string
+          description: Business Rule
+          example: MINPY
+    EffectiveDates:
+      type: object
+      description: Effective date
+      properties:
+        effectiveDateDt:
+          type: string
+          format: date
+          description: Effective date From
+        terminationDateDt:
+          type: string
+          format: date
+          description: Effective date To
+    MinPaymentAmount:
+      type: object
+      description: Minimum payment percentage changes
+      properties:
+        minimumAmt: 
+          type: number
+          format: float
+          minimum: 0
+          maximum: 99999.99
+        minimumPercent:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100.00
+    MinPaymentRounding:
+      type: object
+      description: Minimum payment percentage changes
+      properties:
+        billEvenInd:
+          type: string
+          description: Round the calculated minimum payment indicator - (D - Round Down, N - No, do not round, Y - Yes, round)
+          enum: ["N", "Y", "D"]
+          default: "N"
+    LoanMinPaymentVariance:
+      type: object
+      description: Minimum payment Installment and Accepted Variance
+      properties:
+        installVariance: 
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100.00
+        acceptVariance:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 100.00
+    MinimumPaymentType:
+      type: object
+      description: Minimum payment type
+      properties:
+        minPayCalcOpt:
+          type: string
+          description: Minimum Payment Calculation option for Amortization Schedule or Min Payment Formula
+          enum: ["0", "1"]
+          example: "1"
+        minPayCalcType: 
+          type: string
+          description: Amortization Schedule or minimum payment formula valid values
+          example: A
+    SkipPayment: 
+      type: object
+      description: Skip pay
+      properties:
+        skipPayQualSet: 
+          type: string
+          description: The name of the qualification set used to qualify accounts for skip payment offers
+          example: SPFE1
+    MessageContent:
+      type: object
+      description: Statement Message Content
+      properties:
+        messageCode: 
+          type: string
+          description: A valid Statement Message Code
+          example: M1
+    DefaultEntryIndicator:
+      type: object
+      description: Default entry indicator
+      properties:
+        default:
+          type: string
+          description: The Default Indicator is used to specify the control table entry to use if an account does not qualify for any of the previous sequences.
+          enum: ["N", "Y"]
+          default: "N"
+    MinimumPaymentMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: MINPAY FOR LOST/FRD, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+        messageCode:
+          allOf:
+            - description: Description value for statement Message Code from BC32
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: Minpay Message, uniqueId: 41c6eb5d-9a7a-b680-2086-293a24ef7cf4}
+        skipPayQualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: SKIP A PAY FEE, uniqueId: 941da4d0-937b-7dee-dcdd-b40486ef9f3c}
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table

@@ -1,0 +1,283 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Statement Form Control API
+  description: P1C Studio Expierience API for Statement Form Control
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-07-01
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Statement Form Control endpoints
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Statement Form Control 
+    description: Statement Form Control API
+
+paths:
+  /{tenantUuid}/statement-form-control/{uniqueUuid}:
+    get:
+      tags:
+        - Statement Form Control
+      operationId: getStatementFormControlDetails
+      summary: Get Statement Form Control entry details
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"   
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementFormControlGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/statement-form-control/list:
+    get:
+      tags:
+        - Statement Form Control
+      operationId: listStatementFormControlConfigs
+      summary: List all Statement Form Control configs for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StatementFormControlList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    StatementFormControlGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/StatementFormControlDetails'
+    StatementFormControlList:
+      description: Returns the Statement Form Control list
+      type: array
+      items: 
+        $ref: '#/components/schemas/StatementFormControlListDetails'
+    StatementFormControlListDetails:
+      description: Statement Form Control list details
+      type: object
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+        configName: 
+          type: string
+          description: the config name to display
+        configDescription: 
+          type: string
+          description: description to display  
+    StatementFormControlDetails:
+      description: Statement Form Control details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        statementPrograms:
+          $ref: '#/components/schemas/StatementPrograms'
+        microfichePrograms:
+          $ref: '#/components/schemas/MicrofichePrograms'
+    GeneralEntry:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Statement Form Control
+        configName: 
+          type: string
+          description: Name
+          maxLength: 25
+        max1ozPageInserts:
+          type: integer
+          description: One-Ounce Postage Pages + Inserts
+          minimum: 1
+          maximum: 99
+        max2ozPageInserts:
+          type: integer
+          description: Two-Ounce Postage Pages + Inserts
+          minimum: 1
+          maximum: 99
+        divertStation12Oz:
+          type: string
+          enum: ["1","2"]
+          description: >
+            Divert Station No. for 1-2 Ounce
+            * '1' - 12 CPI, 72 chars per line
+            * '2' - 15 CPI, 75 characters per line
+        produceSupplementalData:
+          type: string
+          enum: ["Y","N"]
+          description: Produce Supplemental Data
+          default: "N"
+    StatementPrograms:
+      description: Statement Programs
+      type: object
+      properties:
+        pgmStmtOnlinePrint:
+          type: string
+          description: Real-time Statement Print
+          maxLength: 8
+        pgmStmtFormatter:
+          type: string
+          description: Statement Formatter
+          maxLength: 8
+        pgmStmtTagSortBuild:
+          type: string
+          description: Statement Tag Sort Records
+          maxLength: 8
+        pgmStmtMailSort:
+          type: string
+          description: Statement Sorting
+          maxLength: 8
+        pgmStmtBatchPrint:
+          type: string
+          description: Statement Final Print Output
+          maxLength: 8
+    MicrofichePrograms:
+      description: Microfiche Programs
+      type: object
+      properties:
+        pgmFicheFormatter:
+          type: string
+          description: Microfiche Formatter
+          maxLength: 8
+        pgmFicheTagSortBuild:
+          type: string
+          description: Microfiche Tag Sort Records
+          maxLength: 8
+        pgmFicheMailSort:
+          type: string
+          description: Microfiche Sorting
+          maxLength: 8
+        pgmFicheBatchPrint:
+          type: string
+          description: Microfiche Final Print Output
+          maxLength: 8    

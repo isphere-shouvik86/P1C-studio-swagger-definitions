@@ -1,0 +1,526 @@
+openapi: 3.0.0
+info:
+  version: 0.0.5
+  x-version-history:
+    0.0.1:
+      release-date: 2023-11-03
+      affected-items:
+        - info: 
+          changes: 
+            - Initial creation of user-config
+    0.0.5:
+      release-date: 2025-11-20
+      affected-items:
+        - info: 
+          changes: 
+            - Added search string param for getUserInstitutions
+  title: P1C Cloud User Configuration Experience APIs
+  description: Client Portal Experience APIs for the User Config microservice.
+  contact:
+    name: "p1c_cloud_development@fisglobal.com"
+    email: p1c_cloud_development@fisglobal.com
+  license:
+    name: FIS Proprietary
+security:
+  - default: []
+tags:
+  - name: Auth
+    description: 
+      Authentication and authorization endpoints. Require the identity or access token to be passed on from the Identity Provider.
+    
+  - name: Users
+    description: Perform actions regarding user configuration
+paths:
+  /users:
+    get:
+      summary: List users.
+      description: >
+        List all users you have access to. 
+      tags: 
+        - Users
+      operationId: listUsers
+      parameters: 
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/uuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: List of valid users and their status.
+          headers:
+            uuid:
+              $ref: "#/components/headers/uuid"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userList'
+        
+        '401':
+          $ref: '#/components/responses/401'
+        
+        '404':
+          $ref: '#/components/responses/404'
+          
+        default:
+          $ref: '#/components/responses/default'
+        
+          
+      security:
+        - default: []
+  '/users/{userUuid}':
+    get:
+      summary: Get a specific user's information.
+      description: >
+        List the high level information and attributes of a user.
+      tags: 
+        - Users
+      operationId: getUserByUuid
+      parameters: 
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/uuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/userUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: userUuid
+          in: path
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: List of valid users and their status.
+          headers:
+            uuid:
+              $ref: "#/components/headers/uuid"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/user'
+        
+        '401':
+          $ref: '#/components/responses/401'
+        
+        '404':
+          $ref: '#/components/responses/404'
+          
+        default:
+          $ref: '#/components/responses/default'
+      security:
+        - default: []
+        
+  /users/{userUuid}/institutions:
+    get:
+      summary: List of institutions the user has login/read access to.
+      description: Returned is a list of institution IDs (with basic information) to populate the institution list the user has access to.
+      tags: 
+        - Users
+      operationId: getUserInstitutions
+      parameters: 
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/uuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/userUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: userUuid
+          in: path
+          schema:
+            type: string
+          required: true
+        - name: search
+          in: query
+          required: false
+          description: "optional search string"
+          schema:
+            type: string
+            example: "standard"
+      responses:
+        '200':
+          description: 200 OK - List of institution IDs with basic information.
+          headers:
+            uuid:
+              $ref: "#/components/headers/uuid"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userInstitutionList'      
+        
+        '401':
+          $ref: '#/components/responses/401'
+        
+        '404':
+          $ref: '#/components/responses/404'
+          
+        default:
+          $ref: '#/components/responses/default'
+      security:
+        - default: []
+          
+  /users/{userUuid}/institutions/{institutionUuid}:
+    get:
+      summary: List of permissions a user has within a given institution
+      tags: 
+        - Users
+      operationId: getUserPermissionsByInstitution
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/uuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/userUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/institutionUuid'
+        - name: userUuid
+          in: path
+          schema:
+            type: string
+          required: true
+        - name: institutionUuid
+          in: path
+          schema:
+            type: string
+          required: true
+      responses:
+        '200':
+          description: 200 OK - List of enumerated permissions for the specified user in the given institution.
+          content:
+            application/json:
+              schema:
+                  $ref: '#/components/schemas/userInstitutionListItem'
+        
+        '401':
+          $ref: '#/components/responses/401'
+        
+        '404':
+          $ref: '#/components/responses/404'
+          
+        default:
+          $ref: '#/components/responses/default'
+          
+  /users/self:
+    get:
+      summary: Convenience API mapping to enumerate user's own profile.
+      description: >
+        Permissions here should allow access to your own UUID.
+      tags:
+        - Users
+      operationId: getSelfProfile
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/uuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: >
+            200 OK - Basic user details, identical to the `/users/{userUuid}` endpoint using the IdP access token. 
+          headers:
+            uuid:
+              $ref: "#/components/headers/uuid"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/user'
+        
+        '401':
+          $ref: '#/components/responses/401'
+        
+        '404':
+          $ref: '#/components/responses/404'
+          
+        default:
+          $ref: '#/components/responses/default'
+  
+  /users/self/auth:
+    get:
+      summary: After IdP sign-on, use this endpoint to enumerate basic user details and default institution permissions.
+      description: >
+        Endpoint provides basic user profile information, default institution ID and default institution permissions. 
+        <br /><br />
+        
+        **Endpoint should be called after IdP authenticaton, with the ID token in the HTTP headers as `id_token`.** 
+        <br /><br />
+        
+        Only `/users/self/auth/*` endpoints can be accessed with an ID token. Other endpoints need the permissions JWT token provided by `/users/self/auth/{institutionUuid}` endpoint. 
+      tags:
+        - Auth
+      operationId: getSelfPermissions
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/uuid'
+        - name: Id-Token
+          description: JWT identity token with the core user details.
+          required: true
+          in: header
+          schema:
+            type: string
+      responses:
+        '200':
+          description: >
+            200 OK - User details, as a combination of the `/users/self` endpoint plus the `/users/self/auth/{institutionUuid}` endpoint for the default institution. 
+          headers:
+            uuid:
+              $ref: "#/components/headers/uuid"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/userAuth'
+        
+        '401':
+          $ref: '#/components/responses/401'
+        
+        '404':
+          $ref: '#/components/responses/404'
+          
+        default:
+          $ref: '#/components/responses/default'
+                      
+
+  /users/self/auth/{institutionUuid}:
+    get:
+      summary: Get a signed JWT with the permissions for a given institution.
+      description: Each call should also return any additional system-level permissions for the user.
+      tags: 
+        - Auth
+      operationId: getSelfPermissionsByInstitution
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/uuid'
+        - name: institutionUuid
+          required: true
+          in: path
+          schema:
+            type: string
+            format: uuid
+          description: UUID identifying the requested institution
+        - name: Id-Token
+          description: JWT identity token with the core user details.
+          required: true
+          in: header
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 200 OK - Signed JWT containing allowed authorizations for the given institution.
+          headers:
+            uuid:
+              $ref: "#/components/headers/uuid"
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/permissionJwt'
+        
+        '401':
+          $ref: '#/components/responses/401'
+        
+        '404':
+          $ref: '#/components/responses/404'
+          
+        default:
+          $ref: '#/components/responses/default'
+
+components:
+  headers:
+    uuid:
+      description: Unique request identifier.
+      schema:
+        type: string
+      required: true
+      example: "9730593d-436c-4404-8a51-5afd51ba977a"
+      
+  responses:
+    '401':
+      description: Unauthorized
+      headers:
+        uuid:
+          $ref: "#/components/headers/uuid"
+    '404':
+      description: Not Found
+      headers:
+        uuid:
+          $ref: "#/components/headers/uuid"        
+    default:
+      description: A General Error Has Occurred
+      headers:
+        uuid:
+          $ref: "#/components/headers/uuid"       
+
+  schemas:
+    user:
+      type: object
+      properties:
+        uuid:
+          description: UUID associated with user. Primary key in database.
+          type: string
+        name:
+          description: User's full name
+          type: string
+        email:
+          description: User's email address
+          type: string
+        additionalAttributes:
+          description: Additional attributes relating to the user.
+          type: object
+        loginId:
+          description: Users database ID. May be identical or different to the user's principle ID depending on needs/capabilities.
+          type: string
+        principalId:
+          description: User's ID within the identity provider.
+          type: string
+        identityProvider:
+          description: URL to identity provider user signs into. If user gets signed out, ideally they should be redirected to here directly.
+          type: string
+        lastLogin:
+          description: Last logged in date/time of the user
+          type: string
+        defaultInstitution:
+          description: User's default institution ID. Should be populated in order to allow sign on to the system.
+          type: string
+        favouriteInstitions:
+          type: array
+          items:
+            type: string
+            
+        enabled:
+          description: Whether the user is enabled (and therefore able to log into the system).
+          type: boolean
+          
+    userAuth:
+      type: object
+      properties:
+          uuid:
+            description: UUID associated with user. Primary key in database.
+            type: string
+          name:
+            description: User's full name
+            type: string
+          email:
+            description: User's email address
+            type: string
+          additionalAttributes:
+            description: Additional attributes relating to the user.
+            type: object
+          loginId:
+            description: Users database ID. May be identical or different to the user's principle ID depending on needs/capabilities.
+            type: string
+          principalId:
+            description: User's ID within the identity provider.
+            type: string
+          identityProvider:
+            description: URL to identity provider user signs into. If user gets signed out, ideally they should be redirected to here directly.
+            type: string
+          lastLogin:
+            description: Last logged in date/time of the user
+            type: string
+          defaultInstitution:
+            description: User's default institution ID. Should be populated in order to allow sign on to the system.
+          enabled:
+            description: Whether the user is enabled (and therefore able to log into the system).
+            type: boolean
+          access_token:
+            type: string
+          institution_data:
+            $ref: '#/components/schemas/permissionJwt'
+      example:
+          { 
+            uuid: "9730593d-436c-4404-8a51-5afd51ba977a", 
+            name: "John Smith", 
+            email: "jogn.smith@fisglobal.com", 
+            additionalAttributes: { "department": "Product Design" }, 
+            loginId: "e124567", 
+            principalId: "f887d1dc-8d9c-467a-b23f-1514d8aea6b2",
+            identityProvider: "https://idp.fisglobal.com/p1c-cloud/", 
+            lastLogin: "2023-10-11T12:34:56Z", 
+            defaultInstitution: "f887d1dc-8d9c-467a-b23f-1514d8aea6b2", 
+            enabled: true, 
+            access_token: "xxxxxxxxxYYYYYYYYYYzzzzzzzzz",
+            institution_data: {
+              accessToken: "abc",
+              institutionData: {
+                9730593d-436c-4404-8a51-5afd51ba977: {
+                  name: "National Credit Union", 
+                  shortName: "NCU",
+                  favouriteInstitution: true,
+                  logo: "/data/9730593d-436c-4404-8a51-5afd51ba977a/ncu.png"
+                }
+              }
+            }
+          }
+          
+
+    userList:
+      type: array
+      items:
+        $ref: '#/components/schemas/userListItem'
+      example:
+        [ 
+          {userUuid: "9730593d-436c-4404-8a51-5afd51ba977a", name: "John Smith", enabled: true},
+          {userUuid: "f887d1dc-8d9c-467a-b23f-1514d8aea6b2", name: "Jane Doe", enabled: true}
+        ]
+      
+    userListItem:
+      description: Individual user attributes presented in a user list.
+      type: object
+      # What else is needed for a list of users?
+      properties:
+        userUuid:
+          type: string
+        name:
+          type: string
+        enabled:
+          type: boolean
+
+  
+    userInstitutionList:
+      description: Institutions with basic summary information for populating the 'change institution' list.
+      type: array
+      items:
+        $ref: '#/components/schemas/userInstitutionListItem'
+      example:
+        [ 
+          {
+            institutionId: "9730593d-436c-4404-8a51-5afd51ba977a",
+            name: "National Credit Union", 
+            shortName: "NCU",
+            logo: "/data/9730593d-436c-4404-8a51-5afd51ba977a/ncu.png"
+          },
+          {
+            institutionId: "f887d1dc-8d9c-467a-b23f-1514d8aea6b2",
+            name: "Bank of Manhattan", 
+            shortName: "BOM",
+            logo: "/data/f887d1dc-8d9c-467a-b23f-1514d8aea6b2/bom.png"
+          }
+        ]
+      
+    userInstitutionListItem:
+      description: Individual institution details within the userInstitutionList.
+      type: object
+      properties:
+        institutionId:
+          type: string
+          description: UUID of the institution, used in API calls.
+        name:
+          type: string
+          description: Name of institution, e.g. National Australia Bank
+        shortName:
+          type: string
+          description: Abbreviated name of institution, e.g. NAB
+        defaultInstitution:
+          type: boolean
+          description: Default Institution for user. Only 1 can be a default
+          default: false
+        logo:
+          type: string
+          description: short URL to logo?
+
+          
+          
+    permissionJwt:
+      description: Signed JWT containing the permissions a user is allowed to take in a specified institution.
+      properties:
+        accessToken:
+          type: string
+        institutionData:
+          $ref: '#/components/schemas/userInstitutionListItem'
+      example: {
+        accessToken: "accesstoken",
+        institutionData: {
+          9730593d-436c-4404-8a51-5afd51ba977: {
+            name: "National Credit Union", 
+            shortName: "NCU",
+            logo: "/data/9730593d-436c-4404-8a51-5afd51ba977a/ncu.png"
+          }
+        }
+      }
+        
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter

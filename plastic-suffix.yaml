@@ -1,0 +1,510 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Plastic Suffix API
+  description: P1C Studio Expierience API for Plastic Suffix
+  version: 0.0.3
+  x-version-history:
+    0.0.1:
+      release-date: 2025-07-05
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Plastic Suffix endpoints
+    0.0.2:
+      release-date: 2025-12-08
+      affected-items:
+        - info: 
+          changes: 
+            - Add Group level & Sub Corp Support
+    0.0.3:
+      release-date: 2025-01-27
+      affected-items:
+        - info: 
+          changes: 
+            - Update List to group level
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Plastic Suffix 
+    description: Plastic Suffix API
+
+paths:
+  /{tenantUuid}/plastic-suffix/{uniqueUuid}:
+    get:
+      tags:
+        - Plastic Suffix
+      operationId: getPlasticSuffixDetails
+      summary: Get Plastic Suffix entry details
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"   
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlasticSuffixGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/plastic-suffix/list:
+    get:
+      tags:
+        - Plastic Suffix
+      operationId: listPlasticSuffixCodes
+      summary: List all Plastic Suffix codes for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PlasticSuffixList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/plastic-suffix/group/{groupCode}:
+    get:
+      tags:
+        - Plastic Suffix
+      operationId: getPlasticSuffixCodesGroup
+      summary: Get plastic suffix codes group details
+      description: Display a plastic suffix codes group record and high level entries for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: groupCode
+          in: path
+          required: true
+          description: "Group Code (plasticSuffixCode) of the record to be looked up. Used in path"
+          schema:
+            type: string
+            example: "X0001"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/PlasticSuffixCodesGroupDetails'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    PlasticSuffixGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/PlasticSuffixDetails'
+        metadata:
+          $ref: '#/components/schemas/PlasticSuffixMetadata'
+    PlasticSuffixList:
+      description: Returns the Plastic Suffix codes list
+      type: array
+      items: 
+        $ref: '#/components/schemas/PlasticSuffixListDetails'
+    PlasticSuffixListDetails:
+      description: Plastic Suffix codes list details
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: The group code for lookup of data
+        groupName: 
+          type: string
+          description: The group name to display
+        groupDescription: 
+          type: string
+          description: The group description to display
+    PlasticSuffixCodesGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        schemeTypes:
+          type: array
+          items:
+            $ref: '#/components/schemas/SchemeTypes'
+    GeneralGroup:
+      type: object
+      description: General (Group)
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Plastic Suffix Code (Group)
+        plasticSuffixCode:
+          type: string
+          description: Plastic Suffix Code
+          maxLength: 5
+          example: X0001
+        groupDescription:
+          type: string
+          description: Description
+    SchemeTypes:
+      type: object
+      description: Scheme Types
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        schemeType:
+          type: string
+          description: Scheme Type
+        subCorpId:
+          type: string
+          description: Sub Corp Id
+        description:
+          type: string
+          description: Description
+        metadata:
+          $ref: '#/components/schemas/PlasticSuffixCodesGroupMetadata'
+    PlasticSuffixCodesGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        subCorpId:
+          allOf:
+            - description: Description value for Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+    PlasticSuffixDetails:
+      description: Plastic Suffix details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Products'
+        cardFormat:
+          $ref: '#/components/schemas/CardFormat'
+        plasticSuffixConfig:
+          $ref: '#/components/schemas/PlasticSuffixConfig'
+        advanceOptions:
+          $ref: '#/components/schemas/AdvanceOptions'
+    GeneralEntry:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Plastic Suffix Code (Entry)
+        plasticSuffixCode:
+          type: string
+          description: Plastic Suffix Code
+          maxLength: 5
+          example: X0001
+        description: 
+          type: string
+          description: Description
+          maxLength: 50
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+    Products:
+      description: Products
+      type: object
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        name:
+          type: string
+          description: Product Name
+          example: My Bank Visa Classic
+    CardFormat:
+      description: Card Format
+      type: object
+      properties:
+        currCardFmt:
+          type: string
+          description: Current Card Format
+        currCardFmtEffDt:
+          type: string
+          format: date
+          description: Current Card Format Effective Date
+        prevCardFmt:
+          type: string
+          description: Previous Card Format
+        prevCardFmtEffDt:
+          type: string
+          format: date
+          description: Previous Card Format Effective Date
+        embossingFormat:
+          type: string
+          description: Embossing Format
+        qualityCardFormInd:
+          type: string
+          description: Use pre printed quality card form indicator
+          enum: ["Y","N"]
+          default: "N"
+        binIndentInd:
+          type: string
+          description: BIN Front Indent indicator
+          enum: ["Y","N"]
+          default: "N"
+        coercivityCode:
+          type: string
+          description: Coercivity Code
+        graphicFront:
+          type: string
+          description: Graphic Type Front
+          maxLength: 9
+        graphicBack:
+          type: string
+          description: Graphic Type Back
+          maxLength: 11
+        tipTypeCard:
+          type: string
+          description: Tipping foil colour of embossed characters
+        tipTypeLogo:
+          type: string
+          description: Tipping foil colour of front Logo
+        tipTypeBackLogo:
+          type: string
+          description: Tipping foil colour of back Logo
+        contactPlate:
+          type: string
+          description: Colour of embedded CHIP module (Contact Plate)
+    PlasticSuffixConfig:
+      description: Plastic Suffix Configurations
+      type: object
+      properties:
+        securityInd:
+          type: string
+          description: Turn on Plastic Suffix Security Indicator
+          enum: ["Y","N"]
+          default: "N"
+        securityOffset:
+          type: integer
+          description: Security offset for placement of CVV2/CVC2
+          minimum: 0
+          maximum: 99
+        autoChgIssueQualSet:
+          type: string
+          description: Business Rule for Issue Request
+        autoChgIssueSuffix:
+          type: string
+          description: Plastic Suffix for Issue Request
+          maxLength: 5
+        autoChgIssueDDays:
+          type: integer
+          description: Issue Delay Days
+          minimum: 0
+          maximum: 999
+        autoChgReissueQualset:
+          type: string
+          description: Business Rule for Reissue Request
+        autoChgReissueSuffix:
+          type: string
+          description: Plastic Suffix for Reissue Request
+          maxLength: 5
+        autoChgReissueDDays:
+          type: integer
+          description: Reissue Delay Days
+          minimum: 0
+          maximum: 999
+        altPlasticSuffix:
+          type: string
+          description: Alternate Plastic Suffix
+          maxLength: 5
+        dateAltPlasSfxFrom:
+          type: string
+          format: date
+          description: Effective From Date
+        dateAltPlasSfxTo:
+          type: string
+          format: date
+          description: Effective To Date
+    AdvanceOptions:
+      description: Advance Options
+      type: object
+      properties:
+        supplierRef:
+          type: string
+          description: Supplier reference
+          maxLength: 15
+        moduleDetails:
+          type: string
+          description: Vendor Module detail
+          maxLength: 15
+        moduleApprRef:
+          type: string
+          description: Scheme supplied module approval reference value
+          maxLength: 15
+        moduleAprExpDt:
+          type: string
+          format: date
+          description: Module Approval Expiry Date
+        cvn11CounterId:
+          type: string
+          description: CVN Counter ID
+    PlasticSuffixMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+        currCardFmt:
+          allOf:
+            - description: Description value for Current Card Format
+            - $ref: '#/components/schemas/FieldMetadata'
+        prevCardFmt:
+          allOf:
+            - description: Description value for Previous Card Format
+            - $ref: '#/components/schemas/FieldMetadata'
+        autoChgIssueQualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        autoChgReissueQualset:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table

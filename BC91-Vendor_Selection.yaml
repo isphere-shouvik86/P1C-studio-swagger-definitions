@@ -1,0 +1,254 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Vendor Selection API
+  description: Vendor Selection Configuration API
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-20
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Vendor Selection endpoints
+  license:
+    name: FIS Proprietary
+
+servers: []
+
+security:
+  - default: []
+
+tags:
+  - name: Vendor Selection
+    description: Vendor Selection API
+
+paths:
+
+  /{tenantUuid}/vendor-selection/group/{groupCode}:
+    get:
+      tags:
+        - Vendor Selection
+      operationId: getVendorSelectionGroup
+      summary: Get vendor selection group
+      description: Retrieve vendor selection group configuration.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: vendorType
+          in: path
+          required: true
+          description: Vendor Type (Group)
+          schema:
+            type: string
+            example: EM
+
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorSelectionGroupResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+
+  /{tenantUuid}/vendor-selection/{uniqueUuid}:
+    get:
+      tags:
+        - Vendor Selection
+      operationId: getVendorSelectionEntry
+      summary: Get vendor selection entry
+      description: Retrieve vendor selection entry configuration.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: Unique identifier of the record
+          schema:
+            type: string
+            format: uuid
+
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VendorSelectionEntryResponse'
+
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+
+components:
+
+  responses:
+    HTTP401:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+
+    HTTP403:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+
+    HTTP404:
+      description: Not Found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+
+    HTTP500:
+      description: Internal Server Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+
+    HTTP504:
+      description: Timeout
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+
+    default:
+      description: General Error
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+
+  schemas:
+
+    # ======================
+    # GROUP RESPONSE
+    # ======================
+    VendorSelectionGroupResponse:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/VendorSelectionGroupGeneral'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/VendorSelectionTestingOrder'
+
+    General:
+      type: object
+      description: General (Group)
+      properties:
+        vendorType:
+          type: string
+          description: Vendor Type (Group)
+          example: EM
+        productProgram:
+          type: string
+          description: Product
+          example: Venture Rewards
+    ConfigurationTestingOrder:
+      type: object
+      properties:
+        vendorId:
+          type: string
+          description: Vendor Name (Entry)
+        seq:
+          type: integer
+          description: Testing Order
+        qualSet:
+          type: string
+          description: Business Rule
+
+    # ======================
+    # ENTRY RESPONSE
+    # ======================
+    VendorSelectionEntryResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+        data:
+          $ref: '#/components/schemas/VendorSelectionEntry'
+        metadata:
+          $ref: '#/components/schemas/VendorSelectionMetadata'
+
+    VendorSelectionEntry:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/VendorSelectionGeneral'
+        criteria:
+          $ref: '#/components/schemas/VendorSelectionCriteria'
+
+    General:
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          example: Vendor Selection (Entry)
+        groupName:
+          type: string
+          description: Configuration Group
+          example: Standard
+        vendorId:
+          type: string
+          description: Vendor
+    Criteria:
+      type: object
+      properties:
+        qualSet:
+          type: string
+          description: Business rule
+        bypassInterfaceOpt:
+          type: enum,
+          description: Bypass Interface Option
+          enum: ["N", "P"]
+
+    # ======================
+    # ERROR
+    # ======================
+    ErrorDetails:
+      type: object
+      properties:
+        errorId:
+          type: string
+        errorMsg:
+          type: string
+
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header
+      name: apikey

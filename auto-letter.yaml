@@ -1,0 +1,402 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Automatic Letters API
+  description: P1C Studio Expierience API for Automatic Letters
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-24
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of Automatic Letters endpoints
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Automatic Letters 
+    description: Automatic Letters API
+
+paths:
+  /{tenantUuid}/auto-letters/{uniqueUuid}:
+    get:
+      tags:
+        - Automatic Letters
+      operationId: getAutoLetterEntry
+      summary: Get Automatic Letter entry details
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"   
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomaticLettersGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/auto-letters/list:
+    get:
+      tags:
+        - Automatic Letters
+      operationId: listAutoLetters
+      summary: List all automatic letter groups for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomaticLettersList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+  /{tenantUuid}/auto-letters/group/{letterCode}:
+    get:
+      tags:
+        - Automatic Letters
+      operationId: getAutoLetterGroup
+      summary: Get Automatic Letters group details
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: letterCode
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AutomaticLettersGroupDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default' 
+
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    AutomaticLettersGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/AutomaticLettersEntryDetails'
+        metadata:
+          $ref: '#/components/schemas/AutomaticLettersMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    AutomaticLettersList:
+      description: Returns the letters list
+      type: array
+      items: 
+        $ref: '#/components/schemas/AutomaticLettersListDetails'
+    AutomaticLettersListDetails:
+      description: Automatic Letters list details
+      type: object
+      properties:
+        groupCode:
+          type: string
+          description: record code - letterCode
+          example: STD
+        groupName:
+          type: string
+          description: The business name to display
+          example: Standard
+        groupDescription:
+          type: string
+          description: Description to display
+          example: Standard Letters
+    AutomaticLettersGroupDetails:
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralGroup'
+        products:
+          type: array
+          items:
+            $ref: '#/components/schemas/Products'
+        configurationTestingOrder:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationTestingOrder'
+    GeneralGroup:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Automatic Letters (Group)
+        groupName:
+          type: string
+          description: Name
+          maxLength: 30
+        groupDescription:
+          type: string
+          description: Description
+          maxLength: 90
+    Products:
+      type: object
+      description: "This configuration is used in the following products."
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        name:
+          description: Products
+          type: string
+          example: My Bank Visa Classic
+    ConfigurationTestingOrder:   
+      description: Configuration Testing Order
+      type: object
+      properties:
+        uniqueUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        letterName:
+          type: string
+          description: Automatic Letters (Entry)
+        testSeq:
+          type: string
+          description: Testing Order
+          example: 10
+        qualSet:
+          type: string
+          description: Business Rule
+        metadata:
+          $ref: '#/components/schemas/AutomaticLettersGroupMetadata'
+    AutomaticLettersGroupMetadata:
+      type: object
+      description: Group level field metadata
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+            - example: {fieldDescription: Business Rule, uniqueId: dd184762-6dc8-4c27-adb8-f9e92d5e3088}
+    AutomaticLettersEntryDetails:
+      description: Automatic Letters details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/GeneralEntry'
+        letterType:
+          $ref: '#/components/schemas/LetterType'
+        businessRule:
+          $ref: '#/components/schemas/BusinessRule'
+        letterText:
+          $ref: '#/components/schemas/LetterText'
+        secondaryLetter:
+          $ref: '#/components/schemas/SecondaryLetter'
+    GeneralEntry:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Automatic Letters (Entry)
+        groupName:
+          type: string
+          description: Configuration Group
+        letterName: 
+          type: string
+          description: Name
+          maxLength: 15
+        entryDescription:
+          type: string
+          description: Description
+          maxLength: 90
+    LetterType:
+      description: Letter Type
+      type: object
+      properties:
+        letterType:
+          type: string
+          description: Letter Type
+          maxLength: 2
+    BusinessRule:
+      type: object
+      description: Business Rule
+      properties:
+        qualSet:
+          type: string
+          description: Business Rule
+    LetterText:
+      description: Letter Text
+      type: object
+      properties:
+        letterId:
+          type: string
+          description: Primary Letter Text
+    SecondaryLetter:
+      description: Secondary Letter
+      type: object
+      properties:
+        partnerLetterId:
+          type: string
+          description: Secondary Letter Text
+        descriptionSecLtr:
+          type: string
+          description: Secondary Letter Description
+          maxLength: 15
+        partnerCode:
+          type: string
+          description: Secondary Letter Bank or Merchant ID
+          maxLength: 1
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+    AutomaticLettersMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        qualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        letterId:
+          allOf:
+            - description: Description value for Primary Letter Text
+            - $ref: '#/components/schemas/FieldMetadata'
+        partnerLetterId:
+          allOf:
+            - description: Description value for Secondary Letter Text
+            - $ref: '#/components/schemas/FieldMetadata'

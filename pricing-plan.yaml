@@ -1,0 +1,576 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Pricing Plan API
+  description: P1C Studio Expierience API for Pricing Plan
+  version: 0.0.1
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-15
+      affected-items:
+        - info: 
+          changes: 
+            - Addition of pricing plan endpoint
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Pricing Plan
+    description: Pricing Plan API
+
+paths:
+  /{tenantUuid}/pricing-plans/{uniqueUuid}:
+    get:
+      tags:
+        - Pricing Plan
+      operationId: getPricingPlan
+      summary: Get pricing plan details
+      description: Display a single pricing plan record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PricingPlanGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+
+  /{tenantUuid}/pricing-plans/list:
+    get:
+      tags:
+        - Pricing Plan
+      operationId: listPricingPlans
+      summary: List pricing plans
+      description: List all pricing plans for a tenant
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPlanListDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+
+components:
+  responses:
+      HTTP401:
+        description: Unauthorized
+        headers:
+          trace-id:
+            $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ErrorDetails'
+      HTTP403:
+        description: Forbidden
+        headers:
+          trace-id:
+            $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ErrorDetails'
+      HTTP404:
+        description: Resource Not Available or Not Found
+        headers:
+          trace-id:
+            $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ErrorDetails'
+      HTTP500:
+        description: Internal Server Error
+        headers:
+          trace-id:
+            $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ErrorDetails'
+      HTTP504:
+        description: Server Timeout
+        headers:
+          trace-id:
+            $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ErrorDetails'
+      default:
+        description: A General Error Has Occurred
+        headers:
+          trace-id:
+            $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ErrorDetails'
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query" 
+      name: apikey  # name of the header or query parameter
+  schemas:
+    PricingPlanGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the uniqueUuid"
+        data:
+          $ref: '#/components/schemas/PricingPlanDetails'
+        metadata:
+          $ref: '#/components/schemas/PricingPlanMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    PricingPlanDetails:
+      description: Pricing Plan details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/General'
+        planTypeObj:
+          $ref: '#/components/schemas/PlanType'
+        stdTerms:
+          $ref: '#/components/schemas/StandardTerms'
+        specialPricingTerms:
+          $ref: '#/components/schemas/SpecialPricingTerms'
+        planDisqualification:
+          $ref: '#/components/schemas/PlanDisqualification'
+        loanOptions:
+          $ref: '#/components/schemas/LoanOptions'
+        instalmentPaymentPlan:
+          $ref: '#/components/schemas/InstalmentPaymentPlan'
+        applicationOfCredit:
+          $ref: '#/components/schemas/ApplicationOfCredit'
+        financeChargeOptions:
+          $ref: '#/components/schemas/FinanceChargeOptions'
+        multipleNonDirectedDebitTrans:
+          $ref: '#/components/schemas/MultipleNonDirectedDebitTrans'
+        prevCyclePaymentProfileOption:
+          $ref: '#/components/schemas/PreviousCyclePaymentProfileOption'
+        grace3Options:
+          $ref: '#/components/schemas/Grace3Options'
+    General:
+      description: General
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Pricing Plan
+        configCode: 
+          type: string
+          description: record code - planId (Not shown)
+        description:
+          type: string
+          description: Business name for plan
+          maxLength: 25
+        userDescription:
+          type: string
+          description: Description
+          maxLength: 90
+    PlanType:
+      description: Plan Type
+      type: object
+      properties:
+        planType:
+          type: string
+          description: Plan Type
+        planCategory:
+          type: string
+          description: Plan Category
+    StandardTerms:
+      description: Standard Terms
+      type: object
+      properties:
+        stdTermRateCd:
+          type: string
+          description: Standard Terms Interest Rate Calculation
+        stdTermMinPayCd:
+          type: string
+          description: Standard Terms Minimum Payment Calculation
+        standardGraceMethod:
+          type: string
+          description: Standard Terms Grace Period Option
+    SpecialPricingTerms:
+      description: Special Pricing Terms
+      type: object
+      properties:
+        specialPricingTermsOpt:
+          type: string
+          description: "Identify the type of special pricing terms option: 0 - No Special Pricing Terms, 1 - Promotional Term, 2 - Deferred Interest, 3 - Deferred Payment"
+          enum: ["0","1", "2", "3"]
+          default: "0"
+        specialTermsExpiryOpt:
+          type: string
+          description: "Identify the terms expiry option: 0 - Cycles, 1 - Specific date"
+          enum: ["0","1"]
+          default: "0"
+        specialTerm:
+          $ref: '#/components/schemas/SpecialTerm'
+    SpecialTerm:
+      type: object
+      description: Define the special pricing term configurations
+      properties:
+        specTermCycles:
+          type: string
+          description: Promotional Terms expires after - CYCLES
+        specTermDate:
+          type: string
+          format: date
+          description: Promotion Expiry Date
+        specTermPeriod:
+          type: integer
+          description: Promotional Period
+          minimum: 0
+          maximum: 999
+        specTermType:
+          type: string
+          description: Promotional Type
+        specTermRateCd:
+          type: string
+          description: Promotional Interest Rate Calculation
+        specTermMinPayCd:
+          type: string
+          description: Promotional Minimum Payment Calculation
+        specialGraceMethod:
+          type: string
+          description: Promotional Grace Period Option
+        specTermToPlan:
+          type: string
+          description: Migration Plan At End of Promotion
+        specTermLetter:
+          type: string
+          description: Promotion At End Letter
+        specTermStmtMsg:
+          type: string
+          description: Promotion At End Statement Message
+        intDeferCycles:
+          type: string
+          description: Deferred Interest expires after - CYCLES
+        intDeferDate:
+          type: string
+          format: date
+          description: Deferred Interest Expiry Date
+        intDeferIntDisp:
+          type: string
+          description: Disposition At End of Deferred interest period
+        intDeferLetter:
+          type: string
+          description: Deferred Interest At End Letter
+        intDeferStmtMsg:
+          type: string
+          description: Deferred Interest At End Statement Message
+        pmtDeferCycles:
+          type: string
+          description: Deferred Payment expires after - CYCLES
+        pmtDeferDate:
+          type: string
+          format: date
+          description: Deferred Payment Expiry Date
+        pmtDeferLetter:
+          type: string
+          description: Deferred Payment At End Letter
+        pmtDeferStmtMsg:
+          type: string
+          description: Deferred Payment At End Statement Message
+    PlanDisqualification:
+      description: Plan Disqualification
+      type: object
+      properties:
+        disqCriteriaOpt:
+          type: string
+          description: "Identify if Disqualification Criteria is: 1 - Defined, 0 - Not Defined"
+          enum: ["0","1"]
+          default: "0"
+        disqQualSet:
+          type: string
+          description: Disqualification Business Rule
+        disqTermRateCd:
+          type: string
+          description: Disqualification Interest Rate Calculation
+        disqTermMinPayCd:
+          type: string
+          description: Disqualification Minimum Payment Calculation
+        disqTermIntDisp:
+          type: string
+          description: Disqualification Info Disposition
+        disqTermToPlan:
+          type: string
+          description: Disqualification Migration Pricing Plan
+        disqTermLetter:
+          type: string
+          description: Disqualification Letter
+        disqTermStmtMsg:
+          type: string
+          description: Disqualification Statement Message
+    LoanOptions:
+      description: Loan Options
+      type: object
+      properties:
+        frontLoadedRulesCode:
+          type: string
+          description: Front-Loaded Interest Rules
+        loanTermChgLtr:
+          type: string
+          description: Instalment Term Changed Letter
+    InstalmentPaymentPlan:
+      description: Instalment Payment Plan
+      type: object
+      properties:
+        ippPayoutPrnRc:
+          type: string
+          description: Payout Principla Reason Code
+        ippPayoutIntTc:
+          type: string
+          description: Payout Interest Transaction Code
+        ippPayoutIntRc:
+          type: string
+          description: Payout Interest Reason Code
+    ApplicationOfCredit:
+      description: Application Of Credit
+      type: object
+      properties:
+        applOfCreditCode:
+          type: string
+          description: Application of Credit Configuration
+        minPayAocCode:
+          type: string
+          description: Minimum Payment Application of Credit Configuration
+        aocNorPaySequence:
+          type: integer
+          description: Normal Payment Sequence
+          minimum: 0
+          maximum: 999
+        aocMinPaySequence:
+          type: integer
+          description: Minimum Payment Sequence
+          minimum: 0
+          maximum: 999
+        adbCode:
+          type: string
+          description: Average Daily Balance Option
+    FinanceChargeOptions:
+      description: Finance Charge Options
+      type: object
+      properties:
+        finChgOption:
+          type: string
+          description: Finance Charge Option
+    MultipleNonDirectedDebitTrans:
+      description: Multiple Non-Directed Debit Transactions
+      type: object
+      properties:
+        multPurchaseInd:
+          type: string
+          description: Posting multiple non-directed debit transactions
+        planDueDays:
+          type: integer
+          description: Due dates for calculating advance late fees
+          minimum: 0
+          maximum: 99
+        interestFreeDays:
+          type: integer
+          description: Number of interest-free days
+          minimum: 0
+          maximum: 99
+    PreviousCyclePaymentProfileOption:
+      description: Previous Cycle Payment Profile Option
+      type: object
+      properties:
+        pymtProfEligibleInd:
+          type: string
+          description: Include Plan Balance Segments with this Pricing Plan
+          enum: ["","N", "Y"]
+          default: ""
+    Grace3Options:
+      description: Grace 3 Options
+      type: object
+      properties:
+        grace3BalMigrInd:
+          type: string
+          description: Grace 3 Migration Options
+        standardGrace3Amt:
+          type: string
+          description: Standard Plan Grace Method 3 Amount Options
+        specialGrace3Amt:
+          type: string
+          description: Promotional Plan Grace Method 3 Amount Options
+    GetPlanListDetails:
+      description: Returns the migration plan list
+      type: array
+      items: 
+        $ref: '#/components/schemas/Plan'
+    Plan:
+      type: object
+      description: Migration Plan details
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+        configCode: 
+          type: string
+          description: record code - planId
+        configName: 
+          type: string
+          description: the business name to display
+        configDescription: 
+          type: string
+          description: description to display
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        groupCode:
+          type: string
+          description: Configuration group code
+    PricingPlanMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        stdTermRateCd:
+          allOf:
+            - description: Description value from BC04 Rate
+            - $ref: '#/components/schemas/FieldMetadata'
+        stdTermMinPayCd:
+          allOf:
+            - description: Description value from BC46 Minimum Payment
+            - $ref: '#/components/schemas/FieldMetadata'
+        specTermRateCd:
+          allOf:
+            - description: Description value from BC04 Rate
+            - $ref: '#/components/schemas/FieldMetadata'
+        specTermMinPayCd:
+          allOf:
+            - description: Description value from BC46 Minimum Payment
+            - $ref: '#/components/schemas/FieldMetadata'
+        specTermToPlan:
+          allOf:
+            - description: Description value from BC19 Plans
+            - $ref: '#/components/schemas/FieldMetadata'
+        specTermLetter:
+          allOf:
+            - description: Description value from LETTER 
+            - $ref: '#/components/schemas/FieldMetadata'
+        specTermStmtMsg:
+          allOf:
+            - description: Description value from BC32 Statement Message 
+            - $ref: '#/components/schemas/FieldMetadata'
+        intDeferLetter:
+          allOf:
+            - description: Description value from LETTER
+            - $ref: '#/components/schemas/FieldMetadata'
+        intDeferStmtMsg:
+          allOf:
+            - description: Description value from BC32 Statement Message 
+            - $ref: '#/components/schemas/FieldMetadata'
+        pmtDeferLetter:
+          allOf:
+            - description: Description value from LETTER
+            - $ref: '#/components/schemas/FieldMetadata'
+        pmtDeferStmtMsg:
+          allOf:
+            - description: Description value from BC32 Statement Message 
+            - $ref: '#/components/schemas/FieldMetadata'
+        disqQualSet:
+          allOf:
+            - description: Description value for Business Rule
+            - $ref: '#/components/schemas/FieldMetadata'
+        disqTermRateCd:
+          allOf:
+            - description: Description value from BC04 Rate 
+            - $ref: '#/components/schemas/FieldMetadata'
+        disqTermMinPayCd:
+          allOf:
+            - description: Description value from BC46 Minimum Payment 
+            - $ref: '#/components/schemas/FieldMetadata'
+        disqTermToPlan:
+          allOf:
+            - description: Description value from BC19 Plans 
+            - $ref: '#/components/schemas/FieldMetadata'
+        disqTermLetter:
+          allOf:
+            - description: Description value from LETTER 
+            - $ref: '#/components/schemas/FieldMetadata'
+        disqTermStmtMsg:
+          allOf:
+            - description: Description value from BC32 Statement Message 
+            - $ref: '#/components/schemas/FieldMetadata'
+        frontLoadedRulesCode:
+          allOf:
+            - description: Description value from BC75
+            - $ref: '#/components/schemas/FieldMetadata'
+        loanTermChgLtr:
+          allOf:
+            - description: Description value from LETTER 
+            - $ref: '#/components/schemas/FieldMetadata'
+        applOfCreditCode:
+          allOf:
+            - description: Description value from BC35 
+            - $ref: '#/components/schemas/FieldMetadata'
+        minPayAocCode:
+          allOf:
+            - description: Description value from BC46 Minimum Payment 
+            - $ref: '#/components/schemas/FieldMetadata'         

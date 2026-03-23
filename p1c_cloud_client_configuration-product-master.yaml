@@ -1,0 +1,1591 @@
+openapi: 3.0.4
+info:
+  title: P1C Cloud - Product Master API
+  description: P1C Studio Experience API for Product Master
+  version: 0.0.9
+  x-version-history:
+    0.0.1:
+      release-date: 2025-03-15
+      affected-items:
+        - info:
+          changes:
+            - Creation of product master endpoint api
+    0.0.9:
+      release-date: 2025-12-08
+      affected-items:
+        - info:
+          changes:
+            - Add configOwner to configuration list
+  license:
+    name: FIS Proprietary
+servers: []
+security:
+  - default: []
+tags:
+  - name: Product Master
+    description: Product Master API
+paths:
+  /{tenantUuid}/product/{uniqueUuid}:
+    get:
+      tags:
+        - Product Master
+      operationId: getProductMasterDetails
+      summary: Get product details
+      description: Display a single product record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the product to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductMasterGetResponse'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/product/list:
+    get:
+      tags:
+        - Product Master
+      operationId: listProducts
+      summary: List Products
+      description: List all products for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: search
+          in: query
+          required: false
+          description: "optional search string"
+          schema:
+            type: string
+            example: "standard"
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/ProductList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/product/configurations/list:
+    get:
+      tags:
+        - Product Master
+      operationId: listProductConfigurations
+      summary: List Product Configurations
+      description: List all product configurations for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: search
+          in: query
+          required: false
+          description: "optional search string"
+          schema:
+            type: string
+            example: "standard"
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/ProductConfigurationsList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/product/product-snapshot/list:
+    get:
+      tags:
+        - Product Master
+      operationId: listProductSnapshot
+      summary: List Product Snapshot
+      description: List all product snapshot for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: search
+          in: query
+          required: false
+          description: "optional search string"
+          schema:
+            type: string
+            example: "standard"
+      responses:
+        '200': 
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            'application/json':
+              schema:
+                $ref: '#/components/schemas/ProductSnapshotList'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+  /{tenantUuid}/product/product-snapshot/{uniqueUuid}:
+    get:
+      tags:
+        - Product Master
+      operationId: getProductSnapshotDetails
+      summary: Get product snapshot details
+      description: Display a single product snapshot record for a tenant.
+      parameters:
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/api-trace-id'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/tenantUuid'
+        - $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/parameters/Access-Token'
+        - name: uniqueUuid
+          in: path
+          required: true
+          description: "Unique identifier of the product to be looked up. Used in path"
+          schema:
+            type: string
+            format: uuid
+            example: "dd184762-6dc8-4c27-adb8-f9e92d5e3088"
+      responses:
+        '200':
+          description: Successful response
+          headers:
+            trace-id:
+              $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductSnapshotEntryDetails'
+        '401':
+          $ref: '#/components/responses/HTTP401'
+        '403':
+          $ref: '#/components/responses/HTTP403'
+        '404':
+          $ref: '#/components/responses/HTTP404'
+        '500':
+          $ref: '#/components/responses/HTTP500'
+        '504':
+          $ref: '#/components/responses/HTTP504'
+        default:
+          $ref: '#/components/responses/default'
+components:
+  responses:
+    HTTP401:
+      description: Unauthorized
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP403:
+      description: Forbidden
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP404:
+      description: Resource Not Available or Not Found
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP500:
+      description: Internal Server Error
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    HTTP504:
+      description: Server Timeout
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+    default:
+      description: A General Error Has Occurred
+      headers:
+        trace-id:
+          $ref: 'https://api.swaggerhub.com/domains/FIS_APIs/ConsistentContracts/2.0.1#/components/headers/api-trace-id'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorDetails'
+  schemas:
+    ProductMasterGetResponse:
+      type: object
+      properties:
+        uniqueId:
+          type: string
+          format: uuid
+          description: "The same UUID as entered into the productUuid"
+        data:
+          $ref: '#/components/schemas/ProductMasterDetails'
+        metadata:
+          $ref: '#/components/schemas/ProductMasterMetadata'
+    ErrorDetails:
+      description: Error details
+      type: object
+      properties:
+        errorId:
+          type: string
+          description: Error Id or Error Code
+        errorMsg:
+          type: string
+          description: Message describing the error
+    ProductList:
+      type: array
+      items: 
+        $ref: '#/components/schemas/ProductListDetails'
+    ProductListDetails:
+      type: object
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data
+          example: 3fa85f64-5717-4562-b3fc-2c963f66afa6
+        productName: 
+          type: string
+          description: the business name to display
+          example: Signature Cards
+        productDescription: 
+          type: string
+          description: description to display
+          example: Signature Cards with membership fee for typical accounts
+    ProductConfigurationsList:
+      type: array
+      description: The list of all product configurations
+      items: 
+        $ref: '#/components/schemas/ProductConfigListDetails'
+    ProductConfigListDetails:
+      type: object
+      description: The product configuration list for records with either configUuid or groupCode.
+      properties:
+        title:
+          description: Configuration Table Name
+          type: string
+          example: Billing
+        collapse:
+          description: Control the collapse or expanded view of the product configurations
+          type: boolean
+          default: true
+        badge:
+          description: Count of records for the configuration table
+          type: integer
+          example: 50
+        apiCaller:
+          description: The API endpoint caller
+          type: string
+          example: billing-codes
+        configurationTableList:
+          type: array
+          items:
+            $ref: '#/components/schemas/ConfigurationDetails'
+    ConfigurationDetails:
+      type: object
+      description: The configuration details by either configUuid or groupCode
+      properties:
+        configUuid:
+          type: string
+          format: uuid
+          description: "The unique id for lookup of data - /{tenantUuid}/{apiCaller}/{configUuid}"
+        groupCode:
+          type: string
+          description: "Group Code for lookup of data - /{tenantUuid}/{apiCaller}/group/{groupCode}"
+          example: 
+        name:
+          type: string
+          description: The display name of the product configuration record
+          example: "STD"
+        description:
+          type: string
+          description: The display description of the product configuration record
+          example: "Standard Billing Configuration"
+        configOwner:
+          type: string
+          description: The configuration owner - tenant name of the sub corp no
+    ProductSnapshotList:
+      type: array
+      description: The list of all product snapshot
+      items: 
+        $ref: '#/components/schemas/ProductSnapshotListDetails'
+    ProductSnapshotListDetails:
+      type: object
+      description: The product snapshot list details 
+      properties:
+        subCorpName: 
+          type: string
+          description: subcorp name
+        uniqueId:
+          type: string
+          format: uuid
+          description: The product Unique Uuid
+        name:
+          type: string
+          description: The product name
+          example: "MASTERCARD CLASSIC 543069"
+        description:
+          type: string
+          description: userDescription
+          maxLength: 90
+        billingDescription:
+          type: string
+          description: billing description
+          example: "billing description"
+        productCode:
+          type: string
+          description: product + sub_product
+          example: "AAABBB"
+        productClass:
+          type: string
+          description: Class
+          maxLength: 1
+          example: R
+        typePlastics:
+          type: string
+          description: Scheme
+          example: M
+        status:
+          type: string
+          description: Product Status
+          example: "In Production"
+        purchaseInterestRate:
+          type: number 
+          format: float
+          description: Default Interest Rate
+          minimum: 0
+          maximum: 99.99
+        primaryMemberFee:
+          type: number 
+          format: float
+          description: Membership Fee Amount
+          minimum: 0
+          maximum: 99999.99
+        bnplSupport:
+          type: string 
+          description: Support for BNPL Identifier
+          enum: ["Yes","No"]
+        dateUpdatedDt:
+          type: string
+          format: date
+          description: Last Change or Update Date
+    ProductSnapshotEntryDetails:
+      type: object
+      description: The product snapshot entry details 
+      properties:
+        subCorpName: 
+          type: string
+          description: subcorp name
+        uniqueId:
+          type: string
+          format: uuid
+          description: The product Unique Uuid
+        name:
+          type: string
+          description: The product name
+          example: "MASTERCARD CLASSIC 543069"
+        status:
+          type: string
+          description: Product Status
+          example: "In Production"
+        description:
+          type: string
+          description: userDescription
+          maxLength: 90
+        productClass:
+          type: string
+          description: "Product Class e.g - C: Commercial Card, D: Debit Card, P: Platinum etc"
+          maxLength: 1
+          example: R
+        loyaltySupport:
+          type: string
+          description: Support for Loyalty program
+          enum: ["Yes","No"]
+        membershipFeeSupport:
+          type: string
+          description: Support for Membership Fees
+          enum: ["Yes","No"]
+        dateUpdatedDt:
+          type: string
+          format: date
+          description: Last Change or Update Date
+        typePlastics:
+          type: string
+          description: "Scheme e.g - V: Visa, A: Amex, M: MasterCard etc"
+          maxLength: 1
+          example: M
+        bnplSupport:
+          type: string 
+          description: BNPL Support
+          enum: ["Yes","No"]
+        features:
+          type: array
+          description: The list of all product snapshot features
+          items: 
+            $ref: '#/components/schemas/ProductSnapshotFeatures'
+    ProductSnapshotFeatures:
+      description: Product Features details
+      type: object
+      properties:
+        title:
+          type: string
+          description: Feature Title
+          example: Product Essentials
+        configurationSnapshot:
+          type: array
+          description: The product configuration snapshot
+          items: 
+            $ref: '#/components/schemas/ProductConfigurationSnapshot'
+        keyConfigurations:
+          type: array
+          description: The product key configurations
+          items: 
+            $ref: '#/components/schemas/ProductKeyConfiguration'
+    ProductConfigurationSnapshot:
+      type: object
+      description: The product configuration snapshot details 
+      properties:
+        field:
+          type: string
+          description: The configuration field name
+        value: 
+          type: string
+          description: The configuration field value
+    ProductKeyConfiguration:
+      type: object
+      description: The product key configuration details 
+      properties:
+        configTypeLabel:
+          type: string
+          description: The configuration type label 
+          example: Product Master
+        configUuid:
+          type: string
+          format: uuid
+          description: The Unique Config Uuid
+        groupCode:
+          type: string
+          description: The Group Code
+        name:
+          type: string
+          description: Name of the key configuration
+          example: "MASTERCARD CLASSIC 543069"
+        apiCaller:
+          description: The API endpoint caller
+          type: string
+          example: product
+    ProductMasterDetails:
+      description: Product Master details
+      type: object
+      properties:
+        general:
+          $ref: '#/components/schemas/General'
+        essentials:
+          $ref: '#/components/schemas/Essentials'
+        limits:
+          $ref: '#/components/schemas/Limits'
+        billingAndFees:
+          $ref: '#/components/schemas/BillingAndFees'
+        plastics:
+          $ref: '#/components/schemas/Plastics'
+        statements:
+          $ref: '#/components/schemas/Statements'
+        authorisations:
+          $ref: '#/components/schemas/Authorisations'
+        externalInterfaces:
+          $ref: '#/components/schemas/ExternalInterfaces'
+        buyNowPayLater:
+          $ref: '#/components/schemas/BuyNowPayLater'
+        loyalty:
+          $ref: '#/components/schemas/Loyalty'
+        prepaidMulticurrency:
+          $ref: '#/components/schemas/PrepaidMulticurrency'
+        commercialCard:
+          $ref: '#/components/schemas/CommercialCard'
+        customerContact:
+          $ref: '#/components/schemas/CustomerContact'
+        purgeDays:
+          $ref: '#/components/schemas/PurgeDays'
+        interfaces:
+          $ref: '#/components/schemas/Interfaces'
+        accountStructure:
+          $ref: '#/components/schemas/AccountStructure'
+        payments:
+          $ref: '#/components/schemas/Payments'
+        balanceTransfer:
+          $ref: '#/components/schemas/BalanceTransfer'
+        delinquency:
+          $ref: '#/components/schemas/Delinquency'
+        lowAvailableBalanceAlerts:
+          $ref: '#/components/schemas/LowAvailableBalanceAlerts'
+        annualStatements:
+          $ref: '#/components/schemas/AnnualStatements'
+        miscellaneous:
+          $ref: '#/components/schemas/Miscellaneous'
+        eZDisclosure:
+          $ref: '#/components/schemas/EzDisclosure'
+    General:
+      type: object
+      properties:
+        configurationType:
+          type: string
+          description: Configuration Type
+          default: Product Master
+        name:
+          type: string
+          description: Name
+          maxLength: 50
+        description:
+          type: string
+          description: Description
+          maxLength: 90
+        subCorpId: 
+          type: string
+          description: Sub Corp Id
+    Essentials:
+      type: object
+      properties:
+        productType:
+          type: string
+          description: Type
+        productClass:
+          type: string
+          description: Class
+        typePlastics:
+          type: string
+          description: Scheme
+        defaultBin:
+          type: string
+          description: BIN
+        creditLineMinimum:
+          type: number
+          description: Credit Line Minimum
+          format: float
+          minimum: 0
+          maximum: 99999.99
+        creditLineMaximum:
+          type: number
+          description: Credit Line Maximum
+          format: float
+          minimum: 0
+          maximum: 99999.99
+    Limits:
+      type: object
+      properties:
+        cashLimitOpt:
+          type: string
+          description: Cash Limit Option - Percentage of Credit Limit or Set Amount
+          enum: ["0", "1"]
+        cashLimit:
+          type: number
+          description: Cash Limit - Percentage or amount
+          format: float
+          minimum: 0
+          maximum: 99999.99
+        tempLmtCd:
+          type: string
+          description: Allow Temporary Credit Limit Increase
+          enum: ["N", "Y"]
+          default: "Y"
+        preappCrLmtCd:
+          type: string
+          description: Support Preapproved Credit Limits
+          enum: ["N", "Y"]
+          default: "N"
+    BillingAndFees:
+      type: object
+      properties:
+        billingCode:
+          type: string
+          description: Default Billing
+        annualFeeWaiver:
+          type: integer
+          description: Membership Fee Waiver
+          minimum: 0
+          maximum: 999
+          example: 0
+        triggerCode:
+          type: string
+          description: Membership Fee First Trigger
+        mbrFeeFreq:
+          type: string
+          description: Membership Fee Frequency
+        annFeeAutoRebate:
+          type: string
+          description: Auto Pro-Rata Member Fee Rebate
+          enum: ["N", "Y"]
+          default: "N"
+        dfltCrdFeeRbt:
+          type: string
+          description: Default Card Fee Rebate
+    Plastics:
+      type: object
+      properties:
+        createPlastics:
+          type: string
+          description: Create Plastics
+          enum: ["N", "Y"]
+          default: "Y"
+        mobilePayments:
+          type: string
+          description: Enable Mobile Payments
+          enum: ["E", "Y", "N", "X"]
+          default: "E"
+        cardExpiryOverrideInd:
+          type: string
+          description: Allow Card Expiry Date Overrides
+          enum: ["N", "Y"]
+          default: "N"
+        pinPicInd:
+          type: string
+          description: Allow Cardholder to Select PIN
+          enum: ["N", "Y"]
+          default: "Y"
+        generatePinInd:
+          type: string
+          description: Generate PIN
+          enum: ["N", "Y"]
+          default: "N"
+        pinLength:
+          type: string
+          description: PIN Length
+          enum: ["0", "4", "6"]
+          default: "4"
+        embossNameReqdInd:
+          type: string
+          description: Require Embossing Name
+          enum: ["N", "O"]
+          default: "O"
+        photoIdInd:
+          type: string
+          description: Include Photo ID on Card
+          enum: ["N", "Y", "E"]
+          default: "N"
+        embossNameLength:
+          type: integer
+          description: Embossing Name Length
+          minimum: 21
+          maximum: 26
+          example: 21
+        cardServiceCode:
+          type: string
+          description: Card Service Code
+        cardMailerCode:
+          type: string
+          description: Card Mailer Code
+          maxLength: 8
+        reissueCriteriaCode:
+          type: string
+          description: Reissue Criteria
+        ccCode:
+          type: string
+          description: Smart Card
+        ccEffectiveDt:
+          type: string
+          format: date
+          description: Smart Card Effective Date
+        chipCardAppl:
+          type: string
+          description: Smart Card Application
+        offCycReisMths:
+          type: integer
+          description: Off-Cycle Reissue Months
+          minimum: 0
+          maximum: 999
+          example: 2
+        offCycleQSet:
+          type: string
+          description: Off-Cycle Reissue Business Rule
+        offCycleOnlineEval:
+          type: string
+          description: Online Off-Cycle Reissue Evaluation
+          enum: ["N", "Y"]
+          default: "N"
+        cardActvVerNewCd:
+          type: string
+          description: New Issue Configuration
+        cardActvVerReisCd:
+          type: string
+          description: Re-Issue Configuration
+    Statements:
+      type: object
+      properties:
+        statementDueDays:
+          type: integer
+          description: Statement Due
+          minimum: 0
+          maximum: 30
+          example: 21
+        cycleCode:
+          type: string
+          description: Cycle Days
+        stmtProcessCd:
+          type: string
+          description: Processing Configuration
+        statementCode:
+          type: string
+          description: Form Control Configuration
+        stmtCalcMthd:
+          type: string
+          description: Statement Due Method
+        statementsFlag:
+          type: string
+          description: Produce Statements
+          enum: ["N", "Y"]
+          default: "Y"
+        highbalInd:
+          type: string
+          description: Life-to-Date High Balance
+          enum: ["Y", "N"]
+          default: "N"
+        print0balNoAct:
+          type: string
+          description: No Balance - No Activity
+        print0balPymtsOnly:
+          type: string
+          description: No Balance - Payments Only
+        printLowBalNoAct:
+          type: string
+          description: Low Balance - No Activity
+        customerCodeOption:
+          type: string
+          description: Generate Customer Code
+          enum: ["", "1"]
+          default: ""
+        daysOpenToBill:
+          type: string
+          description: Min Cycle Days
+          example: "0"
+        maxCycleDays:
+          type: integer
+          description: Max Cycle Days
+          minimum: 0
+          maximum: 999
+          example: 0
+        maxCycleOpt:
+          type: string
+          description: Max Cycle Options
+        rpymtWarnOption:
+          type: string
+          description: Repayment Warning Message
+          enum: ["N", "Y"]
+          default: "Y"
+        rpymtWarnPayoffMths:
+          type: integer
+          description: Repayment Warning Months
+          minimum: 0
+          maximum: 999
+          example: 36
+        rpymtTotalAmfOpt:
+          type: string
+          description: Repayment Total Account Member Fee
+          enum: ["N", "Y"]
+          default: "N"
+        repaymentSummary:
+          type: string
+          description: Repayment Summary in Statement
+          enum: ["N", "Y"]
+          default: "Y"
+        tranHistPeriod:
+          type: integer
+          description: Statement History Retention
+          minimum: 1
+          maximum: 999
+          example: 18
+        tranHistUnit:
+          type: string
+          description: Days / Months
+          default: "M"
+        microficheFlag:
+          type: string
+          description: Produce Microfiche
+          enum: ["N", "Y"]
+          default: "N"
+        fiche0balNoAct:
+          type: string
+          description: Zero Balance - No Activity
+        fiche0balPymtsOnly:
+          type: string
+          description: Zero Balance - Payments Only
+        ficheLowBalNoAct:
+          type: string
+          description: Low Balance - No Activity
+    Authorisations:
+      type: object
+      properties:
+        authCode:
+          type: string
+          description: Authorisations
+          example: STD
+        authMatchPct:
+          type: number
+          description: Domestic Auth Match
+          format: float
+          minimum: 0
+          maximum: 99.9
+          default: 10
+        forAuthMatchPct:
+          type: number
+          description: Foreign Auth Match
+          format: float
+          minimum: 0
+          maximum: 99.9
+          default: 10
+        partialAuthMatchOpt:
+          type: string
+          description: Partial Auth Match
+          enum: ["N", "Y"]
+          default: "N"
+        authNameMatchOpt:
+          type: string
+          description: Auth Name Match
+          enum: ["N", "Y"]
+          default: "Y"
+        dcvx2Enrolment:
+          type: string
+          description: Dynamic CV2 Enrolment
+        dcvx2MaxUseLimit:
+          type: integer
+          description: Dynamic CV2 Maximum Use Limit
+          minimum: 1
+          maximum: 999
+        dcvx2ExpiryPeriod:
+          type: integer
+          description: Dynamic CV2 Expiry Period
+          minimum: 1
+          maximum: 99999
+    ExternalInterfaces:
+      type: array
+      items:
+        type: object
+        properties:
+          extInd:
+            type: string
+            description: External Interface indicator
+    BuyNowPayLater:
+      type: object
+      properties:
+        minLoanAmt:
+          type: number
+          description: Minimum Loan Amount
+          format: float
+          minimum: 0
+          maximum: 99999999999.99
+          example: 0
+        maxLoanPlans:
+          type: integer
+          description: Maximum Number of Loan Plans
+          minimum: 0
+          maximum: 999
+        minLoanTerm:
+          type: integer
+          description: Minimum Loan Term
+          minimum: 0
+          maximum: 999
+        maxInstallTerm:
+          type: integer
+          description: Maximum Loan Term
+          minimum: 0
+          maximum: 999
+        loanDefaultTerms:
+          type: integer
+          description: Default Term
+          minimum: 0
+          maximum: 999
+        minInstallAmt:
+          type: number
+          description: Minimum Instalment Amount
+          format: float
+          minimum: 0
+          maximum: 99999999999.99
+        installMinPayPct:
+          type: number
+          description: Min. Instalment Percentage
+          format: float
+          minimum: 0
+          maximum: 99.99
+        tolPayoffAmt:
+          type: number
+          description: Payoff Tolerance Amount
+          format: float
+          minimum: 0
+          maximum: 99999999999.99
+        installLoanType:
+          type: string
+          description: Instalment Loan Type
+        loanAntcipateInt:
+          type: string
+          description: Anticipated Interest
+          enum: ["N", "Y"]
+          default: "N"
+        loanVaryType:
+          type: string
+          description: Loan Variation Type
+        ppilRemMsgDays1:
+          type: integer
+          description: Message Reminder Days 1
+          minimum: 0
+          maximum: 99
+        ppilRemMsgDays2:
+          type: integer
+          description: Message Reminder Days 2
+          minimum: 0
+          maximum: 99
+        ppilRemMsgDays3:
+          type: integer
+          description: Message Reminder Days 3
+          minimum: 0
+          maximum: 99
+    Loyalty:
+      type: object
+      properties:
+        pgmGrpCd:
+          type: string
+          description: Loyalty Group
+        extLoyaltyProgramId:
+          type: string
+          description: External Loyalty Program
+    PrepaidMulticurrency:
+      type: object
+      properties:
+        svProg:
+          type: string
+          description: Prepaid Program
+        multiMarkupRateCode:
+          type: string
+          description: Mark-Up Rate
+        xferTxnFeeInd:
+          type: string
+          description: Transfer Transaction Fee
+          enum: ["S", "R"]
+          default: "S"
+    CommercialCard:
+      type: object
+      properties:
+        compLiability:
+          type: string
+          description: Company Liability
+          enum: ["C", "J"]
+        compSettlement:
+          type: string
+          description: Company Settlement
+          enum: ["C", "F"]
+        compProcessingType:
+          type: string
+          description: Company Processing Type
+          enum: ["I", "T"]
+        productRestrictionCode:
+          type: string
+          description: MasterCard Fleet Option
+        productTypeCode:
+          type: string
+          description: MasterCard Fleet Service Prompt
+        serviceEnhancementInd:
+          type: string
+          description: Visa Fleet Card Option
+        servicePrompt:
+          type: string
+          description: Visa Fleet Card Service Prompt
+    CustomerContact:
+      type: object
+      properties:
+        autoLetterCode:
+          type: string
+          description: Automatic Letter Configuration
+          example: STD
+        userLetterCode:
+          type: string
+          description: User Letter Configuration
+          example: U01
+        alertsNotifyOption:
+          type: string
+          description: Customer Notifications
+        authAlertOpt:
+          type: string
+          description: Auth Notifications
+        alertsDlvyOption:
+          type: string
+          description: Delivery Method
+        cardDeliveryCd:
+          type: string
+          description: Card Delivery Option
+        pinDeliveryCd:
+          type: string
+          description: PIN Delivery Option
+        addressChangeDays:
+          type: integer
+          description: Address Change Days
+          minimum: 0
+          maximum: 59
+          example: "Set between 0 - 59. Default 30"
+        CrossBorderOpt:
+          type: string
+          description: Cross Border Payment Alerts
+          enum: ["", "N", "Y"]
+          default: ""
+        alertsCardExpMths:
+          type: integer
+          description: Card Expiry Alert Months
+          minimum: 0
+          maximum: 11
+          example: "Set between 0 - 11. Default 0"
+        overlimitNotifyOption:
+          type: string
+          description: Overlimit Notification Option
+        overlimitNotifyQset:
+          type: string
+          description: Overlimit Notification Exclusion Business Rule
+        serviceCode:
+          type: string
+          description: Service Code
+          maxLength: 3
+          example: "Enter value"
+    PurgeDays:
+      type: object
+      properties:
+        authorizationsKeepDays:
+          type: integer
+          description: Regular Auth Domestic
+          minimum: 0
+          maximum: 999
+          default: 5
+        forAuthPurgdayReg:
+          type: integer
+          description: Regular Auth Foreign
+          minimum: 0
+          maximum: 999
+          default: 5
+        authDaysPos:
+          type: integer
+          description: Regular Auth POS Domestic
+          minimum: 0
+          maximum: 999
+          default: 5
+        forAuthPurgdayPos:
+          type: integer
+          description: Foreign Auth POS Foreign
+          minimum: 0
+          maximum: 999
+          default: 5
+        authPurgdayPmt:
+          type: integer
+          description: Payment Auth
+          minimum: 0
+          maximum: 999
+          default: 5
+        preauthPurgday:
+          type: integer
+          description: Pre Auth
+          minimum: 0
+          maximum: 31
+          example: "Set between 0 - 32"
+        forPreauthPurgday:
+          type: integer
+          description: Foreign Pre Auth
+          minimum: 0
+          maximum: 32
+          example: "Set between 0 - 32"
+        tobAuthNbrDays:
+          type: integer
+          description: TOB Auth Days
+          minimum: 0
+          maximum: 999
+          default: 5
+        authPurgdayHoldauth:
+          type: integer
+          description: Hold Auth
+          minimum: 0
+          maximum: 999
+          default: 0
+    Interfaces:
+      type: object
+      properties:
+        switchUpdate:
+          type: string
+          description: Switch Updates
+    AccountStructure:
+      type: object
+      properties:
+        consolCardOpt:
+          type: string
+          description: Support Consolidated Accounts
+          enum: ["N", "Y"]
+        tokenAssgnmt:
+          type: string
+          description: Token Assignment
+        cisIntfCode:
+          type: string
+          description: CIS Interface
+        demographicCode:
+          type: string
+          description: Demographics Control
+        genBankBrnchNbr:
+          type: string
+          description: Generate Bank Branch No.
+        miscCriteriaCd:
+          type: string
+          description: Misc. Criteria Configuration
+    Payments:
+      type: object
+      properties:
+        autoPayCode:
+          type: string
+          description: Automatic Payment Configuration
+        fullpayVariancePct:
+          type: number
+          description: Payment Variance %
+          format: float
+          minimum: 0
+          maximum: 100
+          example: "Enter value"
+        reachusDays:
+          type: integer
+          description: Reach Us Days
+          minimum: 0
+          maximum: 999
+          example: "Enter value"
+        payaheadMonths:
+          type: integer
+          description: Pay Ahead Months
+          minimum: 0
+          maximum: 999
+          example: "Enter value"
+        nbrSkipPayAllowed:
+          type: integer
+          description: Skip Pay Allowed
+          minimum: 0
+          maximum: 5
+          example: "Set between 0 - 5"
+        skipPayWithinMths:
+          type: integer
+          description: Skip Pay within X Months
+          minimum: 0
+          maximum: 99
+          example: "Set between 0 - 99"
+        maxMthsPerSkipPay:
+          type: integer
+          description: Max Months per Skip Pay
+          minimum: 0
+          maximum: 99
+          example: "Set between 0 - 99"
+    BalanceTransfer:
+      type: object
+      properties:
+        btMinAmt:
+          type: string
+          description: Minimum Transfer Amount
+        btPct:
+          type: string
+          description: Credit Limit Transfer Percentage
+        btLetterId:
+          type: string
+          description: Balance Transfer Letter
+    Delinquency:
+      type: object
+      properties:
+        delinquencyBlockCode:
+          type: string
+          description: Delinquency Block Configuration
+        autoReageInd:
+          type: string
+          description: Delinquency Balance Re-Aging
+        autoChgoffDays:
+          type: integer
+          description: Automatic Charge-Off Days
+          minimum: 0
+          maximum: 365
+          example: "enter value"
+        bnkruptChgoffDays:
+          type: integer
+          description: Bankrupt Charge-off Days
+          minimum: 0
+          maximum: 365
+          example: "enter value"
+        fraudChgoffDays:
+          type: integer
+          description: Fraud Charge-off Days
+          minimum: 0
+          maximum: 365
+          example: "enter value"
+        inclFrdInDelqChgoff:
+          type: string
+          description: Charged-Off for delinquency when Fraud Blocked
+          enum: ["N", "Y"]
+          default: "N"
+        chgoffInterestInd:
+          type: string
+          description: Assess Finance Charges for Charged-Off Accounts
+          enum: ["N", "Y"]
+          default: "N"
+        lowPayerPct:
+          type: number
+          description: Low Payer Threshold
+          format: float
+          minimum: 0
+          maximum: 100
+          example: "Enter value"
+    LowAvailableBalanceAlerts:
+      type: object
+      properties:
+        authAlertLowAvailOpt:
+          type: string
+          description: Low Available Alert
+        alertLowAvailFreq:
+          type: string
+          description: Frequency
+        alertDfltOpt:
+          type: string
+          description: Alert Option
+        alertLowAvailDfltAmt:
+          type: integer
+          description: Threshold
+          minimum: 0
+          maximum: 50
+          example: "Enter value"
+        alertLowAvailDisqQset:
+          type: string
+          description: Exclusion Business Rule
+    AnnualStatements:
+      type: object
+      properties:
+        annualStmt:
+          type: string
+          description: Produce Annual Statement
+        annualSummRptOpt:
+          type: string
+          description: Summary Report
+          enum: ["N", "Y"]
+          default: "N"
+        annStmtPrintFees:
+          type: string
+          description: Include Fees
+          enum: ["N", "Y"]
+          default: "Y"
+        annStmtPrintFinChg:
+          type: string
+          description: Include Finance Charges
+          enum: ["N", "Y"]
+          default: "Y"
+        annStmtMailInd:
+          type: string
+          description: Mail Option
+          enum: ["N", "Y"]
+          default: "Y"
+        annStmtFileInd:
+          type: string
+          description: File Option
+          enum: ["N", "Y"]
+          default: "Y"
+        annStmtCompSumm:
+          type: string
+          description: Company Summary
+          enum: ["N", "Y"]
+    Miscellaneous:
+      type: object
+      properties:
+        currCode:
+          type: string
+          description: Currency Code
+        companionProduct:
+          type: string
+          description: Companion Product
+        cmpnCardXferOpt:
+          type: string
+          description: Companion Card Transfers
+        mlaCode:
+          type: string
+          description: Military Lending Act
+        consumerRegType:
+          type: string
+          description: Consumer Regulation Type
+        clientBillAppl:
+          type: string
+          description: PPIL Billing No. for Ext. Debit
+          maxLength: 5
+          example: "Enter value"
+        clientBillNbr:
+          type: string
+          description: Client Billing Appl. Number
+          maxLength: 3
+          example: "Enter value"
+        tranMsgCd:
+          type: string
+          description: Transaction-Level Message Config
+        cardSpendCntlOpt:
+          type: string
+          description: Support Card Spending Controls
+        affinityId:
+          type: string
+          description: Affinity ID
+          maxLength: 5
+          example: "Enter value"
+        amortizationType:
+          type: string
+          description: Amortisation Type
+        amortizationFreq:
+          type: string
+          description: Amortisation Frequency
+    EzDisclosure:
+      type: object
+      properties:
+        newTermsIdFlag:
+          type: string
+          description: New Card Terms ID Flag
+        renTermsIdFlag:
+          type: string
+          description: Renewal Terms ID Flag
+        cardCarrierTemplate:
+          type: string
+          description: Card Carrier Template ID
+          maxLength: 11
+          example: "Enter value"
+        emvMlrTemplate:
+          type: string
+          description: New Card Template ID
+          maxLength: 11
+        emvMlrTemplReis:
+          type: string
+          description: Reissue ID
+          maxLength: 11
+        emvMlrTemplLs:
+          type: string
+          description: Lost/Stolen ID
+          maxLength: 11
+        emvMlrTemplAddl:
+          type: string
+          description: Additional Card ID
+          maxLength: 11
+        emvMlrTemplUpgr:
+          type: string
+          description: Upgrade ID
+          maxLength: 11
+    ProductMasterMetadata:
+      description: Field metadata
+      type: object
+      properties:
+        subCorpId:
+          allOf:
+            - description: The tenant name of the Sub Corp Id
+            - $ref: '#/components/schemas/FieldMetadata'
+        offCycleQSet:
+          allOf:
+            - description: Description value for offCycleQSet
+            - $ref: '#/components/schemas/FieldMetadata'
+        defaultBin:
+          allOf:
+            - description: Links to BC10 BIN Configuration
+            - $ref: '#/components/schemas/FieldMetadata'
+        billingCode:
+          allOf:
+            - description: Links to BC01 Billing Configuration
+            - $ref: '#/components/schemas/FieldMetadata'
+        reissueCriteriaCode:
+          allOf:
+            - description: Links to BC64 Reissue Configuration
+            - $ref: '#/components/schemas/FieldMetadata'
+        ccCode:
+          allOf:
+            - description: Links to BC76 Smart Card Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        cardActvVerNewCd:
+          allOf:
+            - description: Links to BE07 Card Activation Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        cardActvVerReisCd:
+          allOf:
+            - description: Links to BE07 Card Activation Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        cycleCode:
+          allOf:
+            - description: Links to BC05 Cycle Code Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        stmtProcessCd:
+          allOf:
+            - description: Links to BC38 Statement Configuration
+            - $ref: '#/components/schemas/FieldMetadata'
+        statementCode:
+          allOf:
+            - description: Links to BC31 Statement Form Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        authCode:
+          allOf:
+            - description: Links to Authorisation Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        extInd:
+          allOf:
+            - description: Links to External Interface Values from valid_values - productMaster.extInd
+            - $ref: '#/components/schemas/FieldMetadata'
+        pgmGrpCd:
+          allOf:
+            - description: Links to BC85 Loyalty Group Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        extLoyaltyProgramId:
+          allOf:
+            - description: Links to BC86 Loyalty Program ID (externally administered)
+            - $ref: '#/components/schemas/FieldMetadata'
+        svProg:
+          allOf:
+            - description: Links to BC08 Prepaid Program
+            - $ref: '#/components/schemas/FieldMetadata'
+        multiMarkupRateCode:
+          allOf:
+            - description: Links to BC56 Mark Up Rates
+            - $ref: '#/components/schemas/FieldMetadata'
+        autoLetterCode:
+          allOf:
+            - description: Links to BC16 Automatic Letter Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        userLetterCode:
+          allOf:
+            - description: Links to BC98 User Auto letter Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        cardDeliveryCd:
+          allOf:
+            - description: Links to BC41 for type 'DMC'
+            - $ref: '#/components/schemas/FieldMetadata'
+        pinDeliveryCd:
+          allOf:
+            - description: Links to BC41 for type 'DMP'
+            - $ref: '#/components/schemas/FieldMetadata'
+        overlimitNotifyQset:
+          allOf:
+            - description: Links to Business rule for overlimit notification exclusions
+            - $ref: '#/components/schemas/FieldMetadata'
+        switchUpdate:
+          allOf:
+            - description: Links to BC51 Switch Interface
+            - $ref: '#/components/schemas/FieldMetadata'
+        cisIntfCode:
+          allOf:
+            - description: Links to BC51 CIS Interface Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        demographicCode:
+          allOf:
+            - description: Links to BC52 Demographics Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        miscCriteriaCd:
+          allOf:
+            - description: Links to BC68 Misc. Criteria Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        autoPayCode:
+          allOf:
+            - description: Links to BE00 Auto Pay Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        btLetterId:
+          allOf:
+            - description: Links to BC16 Letter
+            - $ref: '#/components/schemas/FieldMetadata'
+        delinquencyBlockCode:
+          allOf:
+            - description: Links to BC61 Delinquency Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        alertLowAvailDisqQset:
+          allOf:
+            - description: Links to Business rule for low balance alert exclusions
+            - $ref: '#/components/schemas/FieldMetadata'
+        currCode:
+          allOf:
+            - description: Currency Modal, using BC18 List. Default to BC00 Currency
+            - $ref: '#/components/schemas/FieldMetadata'
+        companionProduct:
+          allOf:
+            - description: Links to Product Master
+            - $ref: '#/components/schemas/FieldMetadata'
+        mlaCode:
+          allOf:
+            - description: Links to BE03 Military Lending Act Config
+            - $ref: '#/components/schemas/FieldMetadata'
+        tranMsgCd:
+          allOf:
+            - description: Links to BC93 Transaction Level Messages
+            - $ref: '#/components/schemas/FieldMetadata'
+    FieldMetadata:
+      type: object
+      properties:
+        fieldDescription:
+          type: string
+        uniqueId:
+          type: string
+          format: uuid
+          description: The unique id for lookup of data from linked table
+        groupCode:
+          type: string
+          description: Configuration group code for lookup of data from linked table
+  securitySchemes:
+    default:
+      type: apiKey
+      in: header       # can be "header" or "query"
+      name: apikey  # name of the header or query parameter
